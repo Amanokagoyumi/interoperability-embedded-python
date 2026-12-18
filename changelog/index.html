@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="grongier@intersystems.com" /><link rel="canonical" href="https://grongierisc.github.io/interoperability-embedded-python/changelog/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Changelog - IoP (Interoperability On Python)</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Changelog";
+        var mkdocs_page_input_path = "changelog.md";
+        var mkdocs_page_url = "/interoperability-embedded-python/changelog/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> IoP (Interoperability On Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting Started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-steps/">First Steps</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/register-component/">Register Component</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai-coding/">AI-assisted Coding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../agent-guidance/">Agent Guidance And Skills</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../agents-template/">Reusable AGENTS.md</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../healthcare-ai-coding/">Healthcare AI-assisted Coding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cookbooks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/code-index/">Code Index for Agents</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hello-world-production/">Hello-world Production</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/ingestion-pipeline/">Ingestion Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-business-operation/">Add a BusinessOperation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-business-process/">Add a BusinessProcess</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-polling-service/">Add a PollingBusinessService</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/production-settings-and-targets/">Production Settings and Targets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/remote-migration/">Remote Migration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hl7v2-native-input/">HL7v2 Native Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hl7v2-to-fhir-with-fhir-converter/">HL7v2 to FHIR with fhir-converter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/fhir-submission-python-client/">FHIR Submission with a Python Client</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../command-line/">Command Line Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../python-api/">Python API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../production-change-workflow/">Production Change Workflow</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rest-api/">REST API (/api/iop)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../component-interaction/">Component Interaction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dtl/">DTL Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../logging/">Logging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../debug/">Debugging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../prod-settings/">Production Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../venv/">Venv Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wrapper/">Wrapper Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Contributing</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../code-of-conduct/">Code of Conduct</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../example/">Examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../production-graph/">Production Graph</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../useful-links/">Useful Links</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">About</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Changelog</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#unreleased">[Unreleased]</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#411-2026-07-22">[4.1.1] - 2026-07-22</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_1">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#410-2026-07-16">[4.1.0] - 2026-07-16</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_1">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_2">Fixed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#internal">Internal</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#401-2026-06-29">[4.0.1] - 2026-06-29</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_1">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_3">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#400-2026-06-21">[4.0.0] - 2026-06-21</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#breaking-changes">Breaking Changes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#added_2">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_2">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#deprecated">Deprecated</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_4">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#371-2026-05-28">[3.7.1] - 2026-05-28</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_3">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_5">Fixed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_3">Changed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#361-2026-05-12">[3.6.1] - 2026-05-12</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_6">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#360-2026-03-30">[3.6.0] - 2026-03-30</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_4">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_7">Fixed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_4">Changed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#355-2026-01-23">[3.5.5] - 2026-01-23</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_5">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_8">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#354-2025-11-25">[3.5.4] - 2025-11-25</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_6">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_9">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#353-2025-08-01">[3.5.3] - 2025-08-01</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_10">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#352-2025-08-01">[3.5.2] - 2025-08-01</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_7">Added</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#351-2025-07-22">[3.5.1] - 2025-07-22</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_8">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_5">Changed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#350-2025-06-30">[3.5.0] - 2025-06-30</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_9">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_11">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#344-2025-06-13">[3.4.4] - 2025-06-13</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_10">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_6">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_12">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#343-2025-05-26">[3.4.3] - 2025-05-26</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_13">Fixed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_7">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#added_11">Added</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#342-2025-05-2">[3.4.2] - 2025-05-2</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_14">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#341-2025-04-30">[3.4.1] - 2025-04-30</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_12">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_8">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_15">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#340-2025-03-24">[3.4.0] - 2025-03-24</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_13">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_9">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_16">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#330-2025-01-25">[3.3.0] - 2025-01-25</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_14">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_10">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_17">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#320-2025-01-15">[3.2.0] - 2025-01-15</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_15">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_11">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_18">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#310-2024-07-26">[3.1.0] - 2024-07-26</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_16">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_12">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_19">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#300-2024-07-08">[3.0.0] - 2024-07-08</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_13">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#added_17">Added</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2324-2024-03-08">[2.3.24] - 2024-03-08</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_18">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_20">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2320-2023-12-13">[2.3.20] - 2023-12-13</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_21">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2319-2023-12-12">[2.3.19] - 2023-12-12</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_19">Added</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2318-2023-12-11">[2.3.18] - 2023-12-11</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_22">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2317-2023-11-24">[2.3.17] - 2023-11-24</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_20">Added</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2316-2023-10-30">[2.3.16] - 2023-10-30</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_21">Added</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2312-2023-10-04">[2.3.12] - 2023-10-04</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_22">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_14">Changed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_23">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#238-2023-07-13">[2.3.8] - 2023-07-13</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_24">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#237-2023-07-07">[2.3.7] - 2023-07-07</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_25">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#236-2023-07-07">[2.3.6] - 2023-07-07</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_26">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#235-2023-07-05">[2.3.5] - 2023-07-05</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_23">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#changed_15">Changed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#230-2023-05-31">[2.3.0] - 2023-05-31</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_24">Added</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#220-2023-05-19">[2.2.0] - 2023-05-19</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_25">Added</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#210-2023-04-21">[2.1.0] - 2023-04-21</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_26">Added</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed_27">Fixed</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#200-2023-03-15">[2.0.0] - 2023-03-15</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#added_27">Added</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../credits/">Credits</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../benchmarks/">Benchmarks</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">IoP (Interoperability On Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">About</li>
+      <li class="breadcrumb-item active">Changelog</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="changelog">Changelog</h1>
+<p>All notable changes to this project will be documented in this file.</p>
+<p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
+and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<h2 id="unreleased">[Unreleased]</h2>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Import json schema for DTL from ObjectScript command line fixed for IRIS 2026.1+</li>
+</ul>
+<h2 id="411-2026-07-22">[4.1.1] - 2026-07-22</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li>Add <code>iop --install-agent-guidance</code> to install version-matched IoP guidance,
+  skills, and offline cookbooks into existing application repositories for
+  Codex, Claude Code, and Gemini CLI.</li>
+<li>Add portable <code>build-iop-app</code> and <code>validate-iop-app</code> Agent Skills that can also
+  be installed directly from the framework repository.</li>
+<li>Preserve existing project instructions through idempotent managed blocks,
+  with agent selection, conflict preflight, and explicit forced refresh support.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Make the packaged Agent Skill references the source of truth for IoP
+  cookbooks and related AI guidance; MkDocs pages include them using the same
+  snippet pattern as the changelog.</li>
+<li>Strengthen application skills with a complete ingestion-pipeline architecture,
+  container-backed runtime verification, non-blocking start and log commands,
+  and IoP CLI-first operational checks.</li>
+<li>Default description values for <code>send_request_sync()</code>, <code>send_request_async()</code>,
+  <code>send_request_async_ng()</code>, and <code>send_generator_request()</code> to include the
+  calling component class name and target name.</li>
+</ul>
+<h3 id="fixed_1">Fixed</h3>
+<ul>
+<li>Prevent concurrent <code>send_request_async_ng()</code> calls from livelocking when
+  fast responses arrive together by scanning a bounded snapshot of the shared
+  response queue with non-blocking dequeue operations.</li>
+<li>Deserialize asynchronous responses only after they have been correlated with
+  the matching request.</li>
+</ul>
+<h2 id="410-2026-07-16">[4.1.0] - 2026-07-16</h2>
+<h3 id="changed_1">Changed</h3>
+<ul>
+<li>Move remote debugging support to the optional <code>debug</code> extra. Install
+  <code>iris-pex-embedded-python[debug]</code> before enabling debugpy integration.</li>
+<li>Standardize contributor verification through the <code>dev</code> extra and tox.</li>
+<li>Publish packages only from explicit releases after verification.</li>
+<li>Update the default <code>PersistentMessage</code> schema mode from <code>extend</code> to <code>managed</code>
+  for compatibility with <code>iris-persistence</code> 0.3.</li>
+</ul>
+<h3 id="fixed_2">Fixed</h3>
+<ul>
+<li>Make CLI mocks resolve consistently on Python 3.10 when <code>iop.cli.main</code> is
+  also exposed as the public CLI function.</li>
+<li>Preserve pytest's real exit status when preview IRIS changes the process
+  status during Embedded Python interpreter shutdown.</li>
+</ul>
+<h3 id="internal">Internal</h3>
+<ul>
+<li>Add wheel-content and installed-ObjectScript validation.</li>
+<li>Refactor persistent-message resolution and production/migration internals
+  without changing their public interfaces.</li>
+</ul>
+<h2 id="401-2026-06-29">[4.0.1] - 2026-06-29</h2>
+<h3 id="added_1">Added</h3>
+<ul>
+<li>Add default target support to <code>target(...)</code>, allowing <code>target("OperationName")</code> to populate the generated setting initial expression, production Host setting, and graph edge once the named target item exists.</li>
+<li>Allow <code>ComponentRef.connect(...)</code> to accept class-declared <code>target()</code> descriptors, supporting static-friendly calls such as <code>rest.connect(Rest.Output, operation)</code>.</li>
+<li>Add package typing metadata with <code>py.typed</code> and explicit <code>ComponentRef</code> return annotations for production factory methods.</li>
+</ul>
+<h3 id="fixed_3">Fixed</h3>
+<ul>
+<li>Expose declared and manual target settings through <code>dir(ComponentRef)</code> so <code>rest.my_target</code> style graph handles are discoverable by runtime autocomplete.</li>
+<li>Validate target setting values that reference missing production items.</li>
+<li>Normalize <code>setting(...)</code> and <code>target(...)</code> descriptors used as production setting keys before validation and IRIS rendering.</li>
+<li>Improve component registration failures during migration with targeted guidance for missing IoP support classes and container startup races.</li>
+<li>Render generated instance-style Python routes with <code>component.connect(...)</code>.</li>
+<li>Refactor business process and operation message dispatch around normalized message keys for <code>@handler</code>, typed methods, legacy <code>DISPATCH</code>, and native IRIS requests.</li>
+</ul>
+<h2 id="400-2026-06-21">[4.0.0] - 2026-06-21</h2>
+<h3 id="breaking-changes">Breaking Changes</h3>
+<ul>
+<li>Remove the legacy <code>grongier.pex</code> compatibility package and <code>Grongier.PEX</code> ObjectScript classes. Use <code>iop</code> and <code>IOP.*</code> classes instead.</li>
+<li>Rename Python component lifecycle hooks to snake_case, including <code>on_init</code>, <code>on_message</code>, and <code>on_process_input</code>.</li>
+<li>Move implementation modules from private <code>iop._*</code> files into package namespaces such as <code>iop.components</code>, <code>iop.messages</code>, <code>iop.migration</code>, <code>iop.production</code>, and <code>iop.runtime</code>.</li>
+<li>Remove the legacy WSGI helper classes and package metadata from <code>setup.py</code>; project metadata is now managed from <code>pyproject.toml</code>.</li>
+</ul>
+<h3 id="added_2">Added</h3>
+<ul>
+<li>Add <code>PollingBusinessService</code> for <code>iop</code> to create scheduled polling business services without manually returning <code>Ens.InboundAdapter</code>.</li>
+<li>Add <code>iop --migrate --dry-run</code> / <code>--explain</code> to print and validate the migration plan without writing to IRIS.</li>
+<li>Add Pythonic component setting metadata with <code>setting(...)</code>, <code>Setting</code>, <code>Category</code>, and <code>controls</code> helpers for IRIS production categories, descriptions, required flags, and editor controls.</li>
+<li>Add <code>Production</code> module: a Python DSL for authoring, importing, diffing, and managing IRIS interoperability production topology entirely from Python. Declare components, ports, and routing with <code>service()</code>, <code>operation()</code>, <code>process()</code>, <code>connect()</code>, and <code>connect_add()</code>; drive the full production lifecycle (<code>start</code>, <code>stop</code>, <code>restart</code>, <code>test</code>, <code>diff</code>, <code>apply</code>); and export the topology as a typed graph (<code>ProductionGraph</code>, <code>GraphEdge</code>, <code>GraphNode</code>).</li>
+<li>Add production reconstruction and rendering support to import productions from IRIS, rebuild them from dictionaries, export them as JSON, XML, Python drafts, or graph data, and include runtime connections and queue information.</li>
+<li>Add runtime director abstractions for local and remote IRIS management, including namespace-aware production control, component start/stop/restart, queue inspection, runtime connection export, and <code>DirectorProtocol</code>.</li>
+<li>Add REST endpoints for production connections, queue information, component lifecycle actions, and IOP-generated proxy class bindings.</li>
+<li>Add CLI support for export formats with <code>--format json|python|graph</code>, remote settings files with <code>-R/--remote-settings</code>, <code>--bindings</code>, <code>--unused</code>, and <code>--unbind</code>.</li>
+<li>Add public binding helpers: <code>bind_component</code>, <code>unbind_component</code>, <code>list_bindings</code>, <code>register_component</code>, and <code>unregister_component</code>.</li>
+<li>Add <code>@handler(MessageType)</code> for explicit business operation and business process message dispatch; duplicate mappings now emit a warning that identifies the discarded handler.</li>
+<li>Add support metadata for Python 3.13 and 3.14.</li>
+</ul>
+<h3 id="changed_2">Changed</h3>
+<ul>
+<li>Register <code>PollingBusinessService</code> classes through package/file migration.</li>
+<li>Improve migration output and validation for common message registration mistakes.</li>
+<li>Include mode, namespace, and a final success line in migration output.</li>
+<li>Refactor the CLI into dedicated parser, formatting, and type modules.</li>
+<li>Refactor remote runtime support into dedicated client, director, migration, settings, and setup modules.</li>
+<li>Improve production object migration by automatically registering referenced component, adapter, and <code>PersistentMessage</code> classes with deduplication.</li>
+<li>Improve business host connection discovery and message serialization error handling.</li>
+<li>Improve service hook ergonomics: <code>BusinessService.on_process_input()</code> now delegates to <code>on_message()</code>, and <code>PollingBusinessService</code> now recommends <code>on_poll()</code> for scheduled polling.</li>
+<li>Update demos, tests, and documentation to use the <code>iop</code> package layout, snake_case hooks, and Pythonic production definitions.</li>
+</ul>
+<h3 id="deprecated">Deprecated</h3>
+<ul>
+<li>Deprecate the static <code>iop.Utils</code> / <code>iop.migration.utils._Utils</code> facades in favor of functions in <code>iop.migration.utils</code>; these facades are scheduled for removal in v5.0.</li>
+<li>Deprecate the static <code>iop.Director</code> / <code>iop.runtime.director._Director</code> facades in favor of functions in <code>iop.runtime.director</code>; these facades are scheduled for removal in v5.0.</li>
+<li>Deprecate silent default no-op handlers for unimplemented <code>on_message()</code>, <code>on_process_input()</code>, and <code>on_poll()</code> hooks; they now warn and are scheduled to raise in v5.0.</li>
+</ul>
+<h3 id="fixed_4">Fixed</h3>
+<ul>
+<li>Fix production graph edge assertions and runtime connection handling to match the new graph structure.</li>
+<li>Fix production lifecycle and migration error handling for local and remote execution paths.</li>
+<li>Fix component connection discovery so inspection does not execute component initialization hooks.</li>
+<li>Fix message dispatch for postponed annotations and native IRIS message annotations such as <code>"iris.Ens.StringRequest"</code>.</li>
+</ul>
+<h2 id="371-2026-05-28">[3.7.1] - 2026-05-28</h2>
+<h3 id="added_3">Added</h3>
+<ul>
+<li>Add native <code>PersistentMessage</code> support backed by <code>iris-persistence</code>, including <code>CLASSES</code> registration, native IRIS message body materialization, class-parameter based deserialization, and default <code>Ens.MessageBody</code> schema generation in extend mode.</li>
+<li>Export <code>Model</code> from <code>iop</code> for nested native persistent or serial objects inside <code>PersistentMessage</code>.</li>
+</ul>
+<h3 id="fixed_5">Fixed</h3>
+<ul>
+<li>Fix <code>PersistentMessage</code> deserialization for IRIS-originated messages whose Python module is not already importable by storing and using <code>IOP_PYTHON_CLASSPATH</code>.</li>
+<li>using ruff to fix various linting issues and improve code quality</li>
+</ul>
+<h3 id="changed_3">Changed</h3>
+<ul>
+<li>Optimize <code>PersistentMessage</code> dispatch by caching IRIS classname to Python class resolution and avoiding repeated IRIS wrapper checks on the native message hot path.</li>
+</ul>
+<h2 id="361-2026-05-12">[3.6.1] - 2026-05-12</h2>
+<h3 id="fixed_6">Fixed</h3>
+<ul>
+<li>Fix json schema handling enums.</li>
+</ul>
+<h2 id="360-2026-03-30">[3.6.0] - 2026-03-30</h2>
+<h3 id="added_4">Added</h3>
+<ul>
+<li><code>iop</code> command line has a new full remote controle feature, allowing to start, stop, restart, update, test and log productions on a remote IRIS instance through its REST API</li>
+</ul>
+<h3 id="fixed_7">Fixed</h3>
+<ul>
+<li>Review how sys.path is updated by Common.cls to ensure it works correctly in all environments</li>
+</ul>
+<h3 id="changed_4">Changed</h3>
+<ul>
+<li>Refactor whole unittest and e2e test suite for better maintainability and reliability</li>
+<li>Export production now returns Production name as key in the returned dict for better clarity</li>
+<li>Prevent dataclass and pydantic messages from being serialized with the same serializer as regular messages, to avoid issues with dataclass fields and pydantic validation</li>
+</ul>
+<h2 id="355-2026-01-23">[3.5.5] - 2026-01-23</h2>
+<h3 id="added_5">Added</h3>
+<ul>
+<li>Add <code>iop --update</code> command to update a production from the command line</li>
+<li>New info displayed in <code>iop --help</code> command showing current namespace</li>
+<li><code>iop --status</code> command now shows if production needs update, if so a message is displayed</li>
+<li>Command line option <code>--namespace</code> alone will show the current namespace</li>
+</ul>
+<h3 id="fixed_8">Fixed</h3>
+<ul>
+<li>Fix issue with boolean <code>response_required</code> parameter in <code>send_request_async</code> method of BusinessProcess</li>
+<li>Now converts boolean to integer (1 or 0) to ensure compatibility with IRIS API</li>
+</ul>
+<h2 id="354-2025-11-25">[3.5.4] - 2025-11-25</h2>
+<h3 id="added_6">Added</h3>
+<ul>
+<li>new option for migrate <code>--force-local</code> to force local migration even if remote url is provided in the <code>settings.py</code> file</li>
+<li><code>verify_ssl</code> option in <code>settings.py</code> to enable or disable SSL verification for remote migration</li>
+</ul>
+<h3 id="fixed_9">Fixed</h3>
+<ul>
+<li>Fix an error when running <code>iop</code> command without a valid iris instance available</li>
+<li>Now it will log a warning instead of raising an exception</li>
+<li>Support purging old messages in production settings</li>
+</ul>
+<h2 id="353-2025-08-01">[3.5.3] - 2025-08-01</h2>
+<h3 id="fixed_10">Fixed</h3>
+<ul>
+<li>Fix a regression test message interoperability where list of messages was not displayed correctly in the UI</li>
+<li>This was caused by MessageHandler changes in version 3.5.1</li>
+<li>Minor fixes for remote migration support</li>
+</ul>
+<h2 id="352-2025-08-01">[3.5.2] - 2025-08-01</h2>
+<h3 id="added_7">Added</h3>
+<ul>
+<li>Remote migration support, allowing importing Python IOP modules into IRIS through <code>http</code></li>
+</ul>
+<h2 id="351-2025-07-22">[3.5.1] - 2025-07-22</h2>
+<h3 id="added_8">Added</h3>
+<ul>
+<li>New IOP.Wrapper class for simplified python module import into IRIS with remote debugging support and traceback handling</li>
+</ul>
+<h3 id="changed_5">Changed</h3>
+<ul>
+<li>Improve module loading and initialization for better performance in BusinessProcess by checking if the module is already loaded</li>
+<li>Change OnMessage to MessageHandler in BusinessOperation for better performance and clarity</li>
+</ul>
+<h2 id="350-2025-06-30">[3.5.0] - 2025-06-30</h2>
+<h3 id="added_9">Added</h3>
+<ul>
+<li>Initial support for venv</li>
+<li>New <code>send_generator_request</code> method in <code>iop</code> module to send generator requests</li>
+<li>Add <code>get_iris_id</code> method to <code>Message*</code> classes to retrieve the IRIS ID of a message</li>
+</ul>
+<h3 id="fixed_11">Fixed</h3>
+<ul>
+<li>Fix <code>iris.*</code> function dispatch mapping</li>
+</ul>
+<h2 id="344-2025-06-13">[3.4.4] - 2025-06-13</h2>
+<h3 id="added_10">Added</h3>
+<h3 id="changed_6">Changed</h3>
+<ul>
+<li><code>%traceback</code> setting default value is now <code>True</code> to show traceback in message log</li>
+<li>serializer is now more permissive for iris objects, allowing iris object type of <code>%Stream</code> to support http inbound/outbound adapters</li>
+<li>remove usage of <code>pkg_resources</code> in favor of <code>importlib.resources</code></li>
+<li>refactor import statements for better clarity and organization</li>
+</ul>
+<h3 id="fixed_12">Fixed</h3>
+<ul>
+<li>fix typing issues in python code</li>
+<li>fix long string attribute from production settings ( greater than 255 characters )</li>
+</ul>
+<h2 id="343-2025-05-26">[3.4.3] - 2025-05-26</h2>
+<h3 id="fixed_13">Fixed</h3>
+<ul>
+<li>Fix a regression in DTL to display sub-objects</li>
+<li>Improve upgrade compatibility with 3.4.0 (pre-debugger)</li>
+</ul>
+<h3 id="changed_7">Changed</h3>
+<ul>
+<li>Change debugger settings to be prefixed with <code>%</code> to avoid conflict with other settings</li>
+</ul>
+<h3 id="added_11">Added</h3>
+<ul>
+<li>Add <code>%traceback</code> setting to enable or disable traceback in message log</li>
+</ul>
+<h2 id="342-2025-05-2">[3.4.2] - 2025-05-2</h2>
+<h3 id="fixed_14">Fixed</h3>
+<ul>
+<li>Fix regression in version 3.4.0 and 3.4.1 where production settings were not properly loaded</li>
+</ul>
+<h2 id="341-2025-04-30">[3.4.1] - 2025-04-30</h2>
+<h3 id="added_12">Added</h3>
+<ul>
+<li>Add namespace selection in the <code>iop</code> command</li>
+<li><code>-n</code> or <code>--namespace</code> option to select a namespace</li>
+<li>Initial remote debugging support</li>
+</ul>
+<h3 id="changed_8">Changed</h3>
+<ul>
+<li>Change how <code>iris</code> module is loaded</li>
+<li>Create a new <code>_iris</code> module in the <code>iop</code> package</li>
+<li>Remove dependency on community driver</li>
+<li>Use <code>iris</code> module instead</li>
+</ul>
+<h3 id="fixed_15">Fixed</h3>
+<ul>
+<li>Fix dataclass message serialization</li>
+<li>Go back to best effort serialization : type check is not forced</li>
+<li>For checking use PydanticMessage</li>
+<li>Logger now uses the correct level for <code>debug</code>, <code>info</code> and similar methods</li>
+</ul>
+<h2 id="340-2025-03-24">[3.4.0] - 2025-03-24</h2>
+<h3 id="added_13">Added</h3>
+<ul>
+<li>Support for production settings configuration and management</li>
+<li>Enhanced Python logging integration with IRIS</li>
+<li>Support for schema registration with PydanticMessage</li>
+<li>Improved Pydantic integration for message validation</li>
+<li>Logger property in _Common class for better logging management</li>
+</ul>
+<h3 id="changed_9">Changed</h3>
+<ul>
+<li>Refactored _director and _utils modules</li>
+<li>Enhanced serialization module</li>
+<li>Simplified type conversion</li>
+<li>Improved Pydantic integration</li>
+<li>Removed deprecated methods</li>
+<li>Remove dacite and dc-schema dependencies in favor of Pydantic</li>
+<li>Improved logging mechanism</li>
+<li>Encapsulated console logging behavior</li>
+<li>Enhanced logger initialization</li>
+<li>Updated pytest configuration for asyncio</li>
+</ul>
+<h3 id="fixed_16">Fixed</h3>
+<ul>
+<li>Fixed log handling in Command class</li>
+<li>Improved error handling in OnGetConnections method</li>
+</ul>
+<h2 id="330-2025-01-25">[3.3.0] - 2025-01-25</h2>
+<h3 id="added_14">Added</h3>
+<ul>
+<li>Support of Pydantic message validation and serialization</li>
+<li>Enhanced Python logging integration with LogManager</li>
+<li>New test framework with pytest-asyncio support</li>
+<li>Improved error handling and validation</li>
+</ul>
+<h3 id="changed_10">Changed</h3>
+<ul>
+<li>Refactored core components for better maintainability</li>
+<li>Enhanced message serialization system</li>
+<li>Improved production settings handling</li>
+</ul>
+<h3 id="fixed_17">Fixed</h3>
+<ul>
+<li>Various log handling issues</li>
+<li>Message validation edge cases</li>
+</ul>
+<h2 id="320-2025-01-15">[3.2.0] - 2025-01-15</h2>
+<h3 id="added_15">Added</h3>
+<ul>
+<li>DTL (Data Transformation Layer) with JSON Schema support</li>
+<li>Complex JSON transformation capabilities</li>
+<li>Enhanced documentation for DTL features</li>
+<li>JsonPath support for data manipulation</li>
+<li>Comprehensive schema validation system</li>
+</ul>
+<h3 id="changed_11">Changed</h3>
+<ul>
+<li>Improved message transformation handling</li>
+<li>Enhanced error reporting for schema validation</li>
+<li>Refactored transformation engine</li>
+</ul>
+<h3 id="fixed_18">Fixed</h3>
+<ul>
+<li>JSON Schema processing issues</li>
+<li>Array handling in transformations</li>
+<li>Various DTL edge cases</li>
+</ul>
+<h2 id="310-2024-07-26">[3.1.0] - 2024-07-26</h2>
+<h3 id="added_16">Added</h3>
+<ul>
+<li>Async function support in Business Processes and Operations</li>
+<li>Multi-sync call capabilities</li>
+<li>Enhanced trace logging options</li>
+<li>New benchmarking tools</li>
+<li>Improved session handling</li>
+</ul>
+<h3 id="changed_12">Changed</h3>
+<ul>
+<li>Refactored business host dispatch system</li>
+<li>Enhanced message serialization</li>
+<li>Improved async request handling</li>
+</ul>
+<h3 id="fixed_19">Fixed</h3>
+<ul>
+<li>Retro-compatibility with grongier.pex</li>
+<li>Session management issues</li>
+<li>Various async operation bugs</li>
+</ul>
+<h2 id="300-2024-07-08">[3.0.0] - 2024-07-08</h2>
+<h3 id="changed_13">Changed</h3>
+<ul>
+<li>Renamed package from grongier.pex to iop</li>
+<li>Major refactoring of core components</li>
+<li>Improved package structure</li>
+<li>Enhanced documentation</li>
+</ul>
+<h3 id="added_17">Added</h3>
+<ul>
+<li>New installation methods</li>
+<li>Better package management</li>
+<li>Improved error handling</li>
+</ul>
+<h2 id="2324-2024-03-08">[2.3.24] - 2024-03-08</h2>
+<h3 id="added_18">Added</h3>
+<ul>
+<li>Dev mode support for WSGI applications</li>
+<li>Experimental iris module features</li>
+<li>Sugar syntax for common operations</li>
+<li>Enhanced intellisense support</li>
+<li>Improved WSGI configuration options</li>
+</ul>
+<h3 id="fixed_20">Fixed</h3>
+<ul>
+<li>PyPI version synchronization</li>
+<li>WSGI handling issues</li>
+<li>Device redirection in WSGI</li>
+</ul>
+<h2 id="2320-2023-12-13">[2.3.20] - 2023-12-13</h2>
+<h3 id="fixed_21">Fixed</h3>
+<ul>
+<li>Fix upgrade version issues</li>
+</ul>
+<h2 id="2319-2023-12-12">[2.3.19] - 2023-12-12</h2>
+<h3 id="added_19">Added</h3>
+<ul>
+<li>Support for OnGetConnections and on_get_connections to show connections between components in interoperability UI</li>
+</ul>
+<h2 id="2318-2023-12-11">[2.3.18] - 2023-12-11</h2>
+<h3 id="fixed_22">Fixed</h3>
+<ul>
+<li>Named argument not serialized for send_request_sync and send_request_async</li>
+</ul>
+<h2 id="2317-2023-11-24">[2.3.17] - 2023-11-24</h2>
+<h3 id="added_20">Added</h3>
+<ul>
+<li>Support relative path for migration</li>
+</ul>
+<h2 id="2316-2023-10-30">[2.3.16] - 2023-10-30</h2>
+<h3 id="added_21">Added</h3>
+<ul>
+<li>Support of Japanese characters</li>
+<li>New command line options</li>
+<li>Logs number of line</li>
+<li>Start production async</li>
+</ul>
+<h2 id="2312-2023-10-04">[2.3.12] - 2023-10-04</h2>
+<h3 id="added_22">Added</h3>
+<ul>
+<li>New command line option test</li>
+</ul>
+<h3 id="changed_14">Changed</h3>
+<ul>
+<li>Refactored some code</li>
+</ul>
+<h3 id="fixed_23">Fixed</h3>
+<ul>
+<li>Various minor fixes</li>
+</ul>
+<h2 id="238-2023-07-13">[2.3.8] - 2023-07-13</h2>
+<h3 id="fixed_24">Fixed</h3>
+<ul>
+<li>iop --init command</li>
+<li>cls compilation with zpm</li>
+</ul>
+<h2 id="237-2023-07-07">[2.3.7] - 2023-07-07</h2>
+<h3 id="fixed_25">Fixed</h3>
+<ul>
+<li>Source dir and package for zpm</li>
+</ul>
+<h2 id="236-2023-07-07">[2.3.6] - 2023-07-07</h2>
+<h3 id="fixed_26">Fixed</h3>
+<ul>
+<li>ZPM installation</li>
+</ul>
+<h2 id="235-2023-07-05">[2.3.5] - 2023-07-05</h2>
+<h3 id="added_23">Added</h3>
+<ul>
+<li>Initial WSGI support</li>
+<li>Settings.py support</li>
+</ul>
+<h3 id="changed_15">Changed</h3>
+<ul>
+<li>Aligned version with pypi</li>
+</ul>
+<h2 id="230-2023-05-31">[2.3.0] - 2023-05-31</h2>
+<h3 id="added_24">Added</h3>
+<ul>
+<li>Command line support</li>
+<li>Settings.py files support</li>
+</ul>
+<h2 id="220-2023-05-19">[2.2.0] - 2023-05-19</h2>
+<h3 id="added_25">Added</h3>
+<ul>
+<li>Manager support for production management</li>
+<li>Settings.py class support for component and production configuration</li>
+<li>Director support for production control and logging</li>
+</ul>
+<h2 id="210-2023-04-21">[2.1.0] - 2023-04-21</h2>
+<h3 id="added_26">Added</h3>
+<ul>
+<li>Support for Python 3.6 (RedHat 8.x)</li>
+<li>Deployment with PyPi</li>
+</ul>
+<h3 id="fixed_27">Fixed</h3>
+<ul>
+<li>Files and folders named with "_"</li>
+<li>Stronger check on Message</li>
+</ul>
+<h2 id="200-2023-03-15">[2.0.0] - 2023-03-15</h2>
+<h3 id="added_27">Added</h3>
+<ul>
+<li>Iop command line</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../useful-links/" class="btn btn-neutral float-left" title="Useful Links"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../credits/" class="btn btn-neutral float-right" title="Credits">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../useful-links/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../credits/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

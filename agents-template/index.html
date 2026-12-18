@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="grongier@intersystems.com" /><link rel="canonical" href="https://grongierisc.github.io/interoperability-embedded-python/agents-template/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Reusable AGENTS.md - IoP (Interoperability On Python)</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Reusable AGENTS.md";
+        var mkdocs_page_input_path = "agents-template.md";
+        var mkdocs_page_url = "/interoperability-embedded-python/agents-template/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> IoP (Interoperability On Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting Started</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-steps/">First Steps</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/register-component/">Register Component</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai-coding/">AI-assisted Coding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../agent-guidance/">Agent Guidance And Skills</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Reusable AGENTS.md</a>
+    <ul class="current">
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../healthcare-ai-coding/">Healthcare AI-assisted Coding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cookbooks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/code-index/">Code Index for Agents</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hello-world-production/">Hello-world Production</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/ingestion-pipeline/">Ingestion Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-business-operation/">Add a BusinessOperation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-business-process/">Add a BusinessProcess</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-polling-service/">Add a PollingBusinessService</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/production-settings-and-targets/">Production Settings and Targets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/remote-migration/">Remote Migration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hl7v2-native-input/">HL7v2 Native Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hl7v2-to-fhir-with-fhir-converter/">HL7v2 to FHIR with fhir-converter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/fhir-submission-python-client/">FHIR Submission with a Python Client</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../command-line/">Command Line Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../python-api/">Python API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../production-change-workflow/">Production Change Workflow</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rest-api/">REST API (/api/iop)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../component-interaction/">Component Interaction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dtl/">DTL Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../logging/">Logging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../debug/">Debugging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../prod-settings/">Production Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../venv/">Venv Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wrapper/">Wrapper Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Contributing</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../code-of-conduct/">Code of Conduct</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../example/">Examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../production-graph/">Production Graph</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../useful-links/">Useful Links</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">About</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../changelog/">Changelog</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../credits/">Credits</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../benchmarks/">Benchmarks</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">IoP (Interoperability On Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Getting Started</li>
+      <li class="breadcrumb-item active">Reusable AGENTS.md</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="reusable-agentsmd-for-iop-projects">Reusable AGENTS.md For IoP Projects</h1>
+<p>Prefer <code>iop --install-agent-guidance</code> to configure Codex, Claude Code, Gemini
+CLI, portable skills, and offline cookbooks together. Copy this fallback
+template into an application repository as <code>AGENTS.md</code> only when the installer
+cannot be used. Keep it generic and put project-specific details in the project
+README or a short project brief section.</p>
+<pre><code class="language-md"># Agent Guide
+
+This project is an IoP application. IoP means Interoperability On Python: a
+Python-first way to build InterSystems IRIS and Health Connect interoperability
+productions.
+
+## First Prompt Contract
+
+Before major implementation, make sure the project goal is explicit. If any of
+these details are missing, ask for them or infer only when the repository makes
+the answer clear:
+
+- Business goal:
+- Inbound systems:
+- Outbound systems:
+- Data standards or protocols:
+- Required routing or transformation behavior:
+- Runtime constraints:
+- Acceptance criteria:
+
+## Read First
+
+Before changing code, read:
+
+- `README.md` for setup and project-specific workflow.
+- `settings.py`, `production.py`, or `prod.py` for the IoP `Production` graph.
+- the relevant IoP cookbook, if present in this repository.
+- message definitions such as `messages.py` or `msg.py`.
+- components such as `bs.py`, `bp.py`, `bo.py`, `services.py`, `processes.py`,
+  or `operations.py`.
+- existing tests, fixtures, and sample payloads.
+
+If this project does not include local cookbooks, use the public IoP cookbooks:
+&lt;https://grongierisc.github.io/interoperability-embedded-python/cookbooks/&gt;
+
+## Project Map
+
+Update this list for the local project:
+
+- `settings.py`: migration entrypoint with `PRODUCTIONS = [prod]`.
+- `production.py` or `prod.py`: Python production graph definition.
+- `messages.py` or `msg.py`: Python message classes.
+- `bs.py` or `services.py`: Python Business Services.
+- `bp.py` or `processes.py`: Python Business Processes.
+- `bo.py` or `operations.py`: Python Business Operations.
+- `tests/`: local test suite.
+- `data/` or `samples/`: example payloads.
+
+## settings.py Import Rules
+
+- Treat the directory containing `settings.py` as the project import root for
+  migration.
+- Import production graph, message, and component modules from paths reachable
+  relative to `settings.py`.
+- If `production.py` is next to `settings.py`, use
+  `from production import prod`.
+- If the application is packaged under a directory next to `settings.py`, use
+  package imports such as `from myapp.production import prod`.
+- Do not ask users to set `PYTHONPATH` to make migration imports work.
+- Do not patch `os.environ[&quot;PYTHONPATH&quot;]` or global `sys.path` in application
+  code to hide import problems.
+- Fix import errors by changing the project layout or import statements.
+
+## IoP Rules
+
+- Prefer a Python `Production` object exported through `PRODUCTIONS`.
+- Use `prod.service(...)`, `prod.process(...)`, `prod.operation(...)`, and
+  `prod.connect(...)` to declare topology.
+- Use `target()` on component classes for configurable outbound targets.
+- Do not put component startup logic in `__init__()`. Use `on_init()`.
+- Use `on_tear_down()` for cleanup when a component becomes inactive.
+- Use `@dataclass` on regular `Message` classes. Do not decorate
+  `PydanticMessage` classes with `@dataclass`.
+- Use `PersistentMessage` only when IRIS needs a native persistent message body.
+- Put new graph components in `PRODUCTIONS`; avoid raw `CLASSES` entries for
+  components already declared in the production graph.
+- Keep executable sample code behind `if __name__ == &quot;__main__&quot;:` when it lives
+  in a migration file.
+
+## Dispatch Rules
+
+- Use `on_message(self, request)` as a simple fallback handler.
+- Use typed one-argument methods to route by message type, for example
+  `submit_order(self, request: OrderRequest)`.
+- Use `@handler(MessageType)` when the handler should be explicit or the type
+  annotation is not enough.
+- Avoid explicit `DISPATCH` entries in new code; treat them as legacy or
+  advanced compatibility hooks.
+- Avoid duplicate handlers for the same message type unless the intended
+  precedence is clear.
+
+## Production Design Rules
+
+- A production is a message graph.
+- Business Services are inbound entry points or triggers. They may be Python IoP
+  services or native IRIS services.
+- Business Processes orchestrate routing, decisions, transformations, and calls
+  to downstream components.
+- Business Operations isolate outbound side effects such as external APIs,
+  database writes, files, TCP, HTTP, or FHIR endpoints.
+- Components communicate through production messages and targets. Do not
+  instantiate another production component or call its methods directly.
+
+## Add-ons
+
+Use add-ons only when the project needs them:
+
+- Healthcare standards such as HL7v2 or FHIR:
+  &lt;https://grongierisc.github.io/interoperability-embedded-python/healthcare-ai-coding/&gt;
+- HL7v2 native input:
+  &lt;https://grongierisc.github.io/interoperability-embedded-python/cookbooks/hl7v2-native-input/&gt;
+- HL7v2 to FHIR with fhir-converter:
+  &lt;https://grongierisc.github.io/interoperability-embedded-python/cookbooks/hl7v2-to-fhir-with-fhir-converter/&gt;
+- FHIR submission with a Python client:
+  &lt;https://grongierisc.github.io/interoperability-embedded-python/cookbooks/fhir-submission-python-client/&gt;
+
+## Definition Of Done
+
+A change is done when the fastest relevant checks pass and the expected
+production behavior is observable. Adapt this list to the local project:
+
+```bash
+python -m pytest
+iop --migrate settings.py --dry-run
+iop --migrate settings.py
+```
+
+Do not use `iop --test` as the normal way to test Business Services. Test
+services through the runtime director or production runtime API so the deployed
+production context, component settings, and configured targets are used.
+
+If this repository uses Docker or Compose, add the exact command here:
+
+```bash
+docker compose up --build
+```
+
+For production behavior, verify at least one of:
+
+- production starts and reports running status
+- expected output file, API call, database write, FHIR resource, or message is
+  observable
+- logs show service/process/operation execution with no blocking errors
+- Message Viewer or queue status shows the expected flow
+
+## Troubleshooting Prompts
+
+When diagnosing a failure, report:
+
+- exact command that failed
+- traceback or IRIS error
+- files read before changing code
+- smallest suspected failure boundary: Python, migration, IRIS runtime,
+  external dependency, or test data
+
+## Expected AI Output
+
+For every non-trivial change, include:
+
+- updated files list
+- short rationale for behavior change
+- exact commands used to verify
+- test results summary
+- residual risk or follow-up item
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../agent-guidance/" class="btn btn-neutral float-left" title="Agent Guidance And Skills"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../healthcare-ai-coding/" class="btn btn-neutral float-right" title="Healthcare AI-assisted Coding">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../agent-guidance/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../healthcare-ai-coding/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

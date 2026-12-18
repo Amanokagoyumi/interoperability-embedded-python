@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="grongier@intersystems.com" /><link rel="canonical" href="https://grongierisc.github.io/interoperability-embedded-python/command-line/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Command Line Interface - IoP (Interoperability On Python)</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Command Line Interface";
+        var mkdocs_page_input_path = "command-line.md";
+        var mkdocs_page_url = "/interoperability-embedded-python/command-line/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> IoP (Interoperability On Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting Started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-steps/">First Steps</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/register-component/">Register Component</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai-coding/">AI-assisted Coding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../agent-guidance/">Agent Guidance And Skills</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../agents-template/">Reusable AGENTS.md</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../healthcare-ai-coding/">Healthcare AI-assisted Coding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cookbooks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/code-index/">Code Index for Agents</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hello-world-production/">Hello-world Production</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/ingestion-pipeline/">Ingestion Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-business-operation/">Add a BusinessOperation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-business-process/">Add a BusinessProcess</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-polling-service/">Add a PollingBusinessService</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/production-settings-and-targets/">Production Settings and Targets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/remote-migration/">Remote Migration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hl7v2-native-input/">HL7v2 Native Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hl7v2-to-fhir-with-fhir-converter/">HL7v2 to FHIR with fhir-converter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/fhir-submission-python-client/">FHIR Submission with a Python Client</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Command Line Interface</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#terminology">Terminology</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#install-agent-guidance">install agent guidance</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#help">help</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#default">default</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#list">list</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#start">start</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#kill">kill</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#stop">stop</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#restart">restart</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#migrate">migrate</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#remote-migrate">Remote migrate</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#bindings-and-unbind">bindings and unbind</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#plan-review-apply-verify-rollback">plan, review, apply, verify, rollback</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#init">init</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#remote-init-python-package-prerequisite">Remote init: Python package prerequisite</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../python-api/">Python API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../production-change-workflow/">Production Change Workflow</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rest-api/">REST API (/api/iop)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../component-interaction/">Component Interaction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dtl/">DTL Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../logging/">Logging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../debug/">Debugging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../prod-settings/">Production Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../venv/">Venv Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wrapper/">Wrapper Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Contributing</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../code-of-conduct/">Code of Conduct</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../example/">Examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../production-graph/">Production Graph</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../useful-links/">Useful Links</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">About</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../changelog/">Changelog</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../credits/">Credits</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../benchmarks/">Benchmarks</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">IoP (Interoperability On Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">API documentation</li>
+      <li class="breadcrumb-item active">Command Line Interface</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="command-line">Command line</h1>
+<p>Since version 2.3.1, you can use the command line to register your components and productions.</p>
+<p>To use it, you have to use the following command :</p>
+<pre><code class="language-bash">iop 
+</code></pre>
+<p>output :</p>
+<pre><code class="language-bash">usage: python3 -m iop [-h] [-d [DEFAULT]] [-l] [-s [START]] [-S] [-k] [-r] [-x]
+                      [-m MIGRATE] [-e [EXPORT]] [-v] [-L [LOG]] [-q [QUEUE]]
+                      [-i [INIT]] [--bindings] [--unbind UNBIND] [-t [TEST]]
+                      [-u] [-D] [-C [CLASSNAME]]
+                      [-B [BODY]]
+
+optional arguments:
+  -h, --help            display help and default production name
+  -d DEFAULT, --default DEFAULT
+                        set the default production
+  -l, --list           list productions
+  -s START, --start START
+                        start a production and stream logs unless --detach is used
+  -S, --stop           stop a production
+  -k, --kill           kill a production
+  -r, --restart        restart a production
+  -x, --status         status a production
+  -m MIGRATE, -M MIGRATE, --migrate MIGRATE
+                        migrate production and classes with settings file
+  -e EXPORT, --export EXPORT
+                        export a production
+  -v, --version        display version
+  -L [LOG], --log [LOG]
+                        stream logs, or pass a count for finite output
+  -q [QUEUE], --queue [QUEUE]
+                        display runtime queue information
+  -i INIT, --init INIT
+                        init the iop module in iris
+  --bindings          list IOP-generated IRIS proxy class bindings
+  --unbind UNBIND     remove an IOP-generated IRIS proxy class binding
+  -t TEST, --test TEST
+                        test the iop module in iris
+
+start arguments:
+  -D, --detach         start a production in detach mode
+
+test arguments:
+  -C CLASSNAME, --classname CLASSNAME
+                        test classname
+  -B BODY, --body BODY
+                        test body
+
+bindings arguments:
+  --unused            with --bindings, show only proxy classes unused by productions
+
+default production: IoP.Production
+</code></pre>
+<p>For scripts and agent-driven validation, use detached startup and a finite log
+snapshot so the command returns control:</p>
+<pre><code class="language-bash">iop --start &lt;production-name&gt; --detach
+iop --log 50
+</code></pre>
+<h2 id="terminology">Terminology</h2>
+<p>The CLI uses these terms consistently:</p>
+<ul>
+<li><code>migrate</code>: apply a Python migration file to IRIS. This can register classes,
+  schemas, and productions.</li>
+<li><code>plan</code>: compare a desired Python <code>Production</code> with the current IRIS
+  production and write a reviewable change plan.</li>
+<li><code>apply plan</code>: apply supported safe plan operations. Destructive operations
+  are skipped unless explicitly allowed.</li>
+<li><code>bind</code> or <code>register</code>: create an IRIS proxy class that points to a Python
+  component class.</li>
+<li><code>unbind</code> or <code>unregister</code>: remove an IOP-generated IRIS proxy class binding.
+  This does not delete Python source files or production items.</li>
+</ul>
+<h2 id="install-agent-guidance">install agent guidance</h2>
+<p>Install version-matched IoP project guidance, Agent Skills, and offline
+cookbooks without connecting to IRIS:</p>
+<pre><code class="language-bash">iop --install-agent-guidance
+</code></pre>
+<p>The current directory and all supported agents are the defaults. Select clients
+or another project directory explicitly when needed:</p>
+<pre><code class="language-bash">iop --install-agent-guidance /path/to/project --agent codex
+iop --install-agent-guidance --agent claude --agent gemini
+</code></pre>
+<p>The command preserves content outside its marked blocks in root instruction
+files. It refuses to replace changed IoP-managed assets unless explicitly
+requested:</p>
+<pre><code class="language-bash">iop --install-agent-guidance --force-agent-guidance
+</code></pre>
+<p>See <a href="../agent-guidance/">IoP Agent Guidance And Skills</a> for the installed layout
+and direct skill installation.</p>
+<h2 id="help">help</h2>
+<p>The help command display the help and the default production name.</p>
+<pre><code class="language-bash">iop -h
+</code></pre>
+<p>output :</p>
+<pre><code class="language-bash">usage: python3 -m iop [-h] [-d DEFAULT] [-l] [-s START] [-S] [-k] [-r] [-x] [-m MIGRATE]
+                      [-e EXPORT] [-v] [-L] [-i INIT] [-t TEST] [-D] [-C CLASSNAME] [-B BODY]
+...
+default production: IoP.Production
+</code></pre>
+<h2 id="default">default</h2>
+<p>The default command set the default production.</p>
+<p>With no argument, it display the default production.</p>
+<pre><code class="language-bash">iop -d
+</code></pre>
+<p>output :</p>
+<pre><code class="language-bash">default production: IoP.Production
+</code></pre>
+<p>With an argument, it set the default production.</p>
+<pre><code class="language-bash">iop -d IoP.Production
+</code></pre>
+<h2 id="list">list</h2>
+<p>The list command lists productions.</p>
+<pre><code class="language-bash">iop -l
+</code></pre>
+<p>output :</p>
+<pre><code class="language-bash">{
+    &quot;IoP.Production&quot;: {
+        &quot;Status&quot;: &quot;Stopped&quot;,
+        &quot;LastStartTime&quot;: &quot;2023-05-31 11:13:51.000&quot;,
+        &quot;LastStopTime&quot;: &quot;2023-05-31 11:13:54.153&quot;,
+        &quot;AutoStart&quot;: 0
+    }
+}
+</code></pre>
+<h2 id="start">start</h2>
+<p>The start command starts a production.</p>
+<p>To exit the command, you have to press CTRL+C (unless using detach mode).</p>
+<pre><code class="language-bash">iop -s IoP.Production
+</code></pre>
+<p>You can start a production in detach mode using the -D flag:</p>
+<pre><code class="language-bash">iop -s IoP.Production -D
+</code></pre>
+<p>In detach mode, the production starts and the command returns immediately without showing logs.</p>
+<h2 id="kill">kill</h2>
+<p>The kill command kill a production (force stop).</p>
+<p>Kill command is the same as stop command but with a force stop.</p>
+<p>Kill command doesn't take an argument because only one production can be running.</p>
+<pre><code class="language-bash">iop -k 
+</code></pre>
+<h2 id="stop">stop</h2>
+<p>The stop command stop a production.</p>
+<p>Stop command doesn't take an argument because only one production can be running.</p>
+<pre><code class="language-bash">iop -S 
+</code></pre>
+<h2 id="restart">restart</h2>
+<p>The restart command restart a production.</p>
+<p>Restart command doesn't take an argument because only one production can be running.</p>
+<pre><code class="language-bash">iop -r 
+</code></pre>
+<h2 id="migrate">migrate</h2>
+<p>The migrate command applies a Python migration file to IRIS. A migration can
+bind Python components as IRIS proxy classes, register schemas, and save
+production definitions. The file can be named <code>settings.py</code>, but it can also be
+a single-file production such as <code>demo.py</code>.</p>
+<p>The migration file path can be relative or absolute.</p>
+<pre><code class="language-bash">iop -m /tmp/settings.py
+iop -m /tmp/demo.py
+</code></pre>
+<p>The migration file is imported by Python. Put executable code such as
+<code>prod.test(...)</code>, <code>prod.start()</code>, or ad hoc scripts behind an
+<code>if __name__ == "__main__":</code> guard so migration can inspect <code>PRODUCTIONS</code>
+without running the script.</p>
+<p>Use <code>--dry-run</code> or <code>--explain</code> to validate the settings file and show the
+migration plan without writing to IRIS:</p>
+<pre><code class="language-bash">iop -M /tmp/settings.py --dry-run
+</code></pre>
+<p>The plan uses the same sections as the migration file: <code>CLASSES</code>, <code>SCHEMAS</code>,
+<code>PRODUCTIONS</code>. Entries in <code>CLASSES</code> are annotated as
+components or <code>PersistentMessage</code> classes. Migration output includes the mode,
+namespace, and a final <code>Migration succeeded</code> line when the migration completes.</p>
+<p>For new Python-authored production components, prefer <code>Production</code> objects in
+<code>PRODUCTIONS</code>; use <code>CLASSES</code> for standalone bindings, native
+<code>PersistentMessage</code> classes, and legacy migration files.</p>
+<p>Production validation warns by default. Pass <code>--strict-production-validation</code>
+to fail the dry-run or migration when validation reports an issue:</p>
+<pre><code class="language-bash">iop -M /tmp/settings.py --strict-production-validation
+</code></pre>
+<p>More details about the settings file can be found <a href="../getting-started/register-component/">here</a>.</p>
+<h3 id="remote-migrate">Remote migrate</h3>
+<p>If the migration file contains a <code>REMOTE_SETTINGS</code> dict, the migration is performed against the remote IRIS instance automatically — no environment variables needed:</p>
+<pre><code class="language-python"># settings.py
+from iop import Production
+
+
+REMOTE_SETTINGS = {
+    &quot;url&quot;: &quot;http://localhost:52773&quot;,
+    &quot;username&quot;: &quot;admin&quot;,
+    &quot;password&quot;: &quot;password&quot;,
+    &quot;namespace&quot;: &quot;USER&quot;,
+}
+
+prod = Production(&quot;Demo.Production&quot;, testing_enabled=True)
+# Add services, processes, operations, and connections here.
+
+PRODUCTIONS = [prod]
+</code></pre>
+<p>To disable remote mode and run the migration locally even when <code>REMOTE_SETTINGS</code> is present or <code>IOP_URL</code> is set, pass <code>--force-local</code>:</p>
+<pre><code class="language-bash">iop -M /tmp/settings.py --force-local
+</code></pre>
+<p><code>--force-local</code> disables remote mode for <strong>all</strong> commands, not only migrate.</p>
+<h2 id="bindings-and-unbind">bindings and unbind</h2>
+<p>List generated proxy class bindings:</p>
+<pre><code class="language-bash">iop --bindings
+</code></pre>
+<p>List only proxy classes that are not used by any production item:</p>
+<pre><code class="language-bash">iop --bindings --unused
+</code></pre>
+<p>The unbind command removes one IOP-generated IRIS proxy class binding:</p>
+<pre><code class="language-bash">iop --unbind Python.WrongOperation
+</code></pre>
+<p>Unbind only removes the generated IRIS class. It does not delete Python source
+files and it does not remove production items. If any production item still uses
+the proxy class, the command fails and reports the production item references.
+Remove or change those production items first, then run <code>--unbind</code> again.</p>
+<h2 id="plan-review-apply-verify-rollback">plan, review, apply, verify, rollback</h2>
+<p>The plan workflow is the conservative way to change an existing IRIS production
+from a Python <code>Production</code> definition. It is useful when the deployed
+production may contain ObjectScript classes, BPL, DTL, routing rules, dynamic
+targets, or settings that Python cannot fully reconstruct yet.</p>
+<p>Build a plan:</p>
+<pre><code class="language-bash">iop --plan /path/to/settings.py \
+    --production Demo.Production \
+    --out plan.json
+</code></pre>
+<p>Review the saved plan:</p>
+<pre><code class="language-bash">iop --review-plan plan.json
+</code></pre>
+<p>Apply supported safe operations locally:</p>
+<pre><code class="language-bash">iop --apply-plan plan.json \
+    --settings /path/to/settings.py \
+    --backup-dir .iop/backups
+</code></pre>
+<p>Verify after apply:</p>
+<pre><code class="language-bash">iop --verify-plan plan.json
+</code></pre>
+<p>Rollback restores the full production export saved before apply and therefore
+requires explicit destructive approval:</p>
+<pre><code class="language-bash">iop --rollback-backup .iop/backups/20260604T120000Z-abc123def456 \
+    --allow-destructive
+</code></pre>
+<p>Default apply behavior:</p>
+<ul>
+<li>Safe operations are applied.</li>
+<li>Deletes, removals, and class replacements are skipped unless
+  <code>--allow-destructive</code> is passed.</li>
+<li>Runtime-only or dynamic routes with no source setting are always skipped.</li>
+<li>A backup directory is written before any mutation.</li>
+<li>Remote REST apply and rollback are blocked in v1.</li>
+</ul>
+<p>See <a href="../production-change-workflow/">Production Change Workflow</a> for the full
+policy and Python API.</p>
+<h2 id="init">init</h2>
+<p>The init command initializes the IoP module in IRIS by loading and compiling the bundled <code>.cls</code> files.</p>
+<pre><code class="language-bash">iop -i
+</code></pre>
+<p>In <strong>local mode</strong> this calls <code>%SYSTEM.OBJ.LoadDir</code> + <code>%SYSTEM.OBJ.Compile</code> directly via the embedded Python binding.</p>
+<p>In <strong>remote mode</strong> the same <code>.cls</code> files are uploaded file-by-file via the <a href="https://docs.intersystems.com/iris20253/csp/documatic/%25CSP.Documatic.cls?LIBRARY=%25SYS&amp;CLASSNAME=%25Api.Atelier.v1">Atelier REST API</a> (<code>PUT /api/atelier/v1/{namespace}/doc/{name}</code>) and then compiled in a single batch request (<code>POST /api/atelier/v1/{namespace}/action/compile</code>).</p>
+<p>You can also point to a custom directory of <code>.cls</code> files:</p>
+<pre><code class="language-bash">iop -i /path/to/my/cls
+</code></pre>
+<h3 id="remote-init-python-package-prerequisite">Remote init: Python package prerequisite</h3>
+<p><code>iop -i</code> only handles the <strong>ObjectScript side</strong> (<code>.cls</code> files). The <code>iop</code> Python package itself must also be installed in the <strong>remote IRIS Python environment</strong> — the CLI cannot do this automatically because there is no REST endpoint to run <code>pip install</code> on the IRIS server.</p>
+<p>Install it once on the server using the IRIS-bundled Python interpreter:</p>
+<pre><code class="language-bash"># On the machine running IRIS (or via docker exec / SSH)
+python3 -m pip install iris-pex-embedded-python
+</code></pre>
+<p>Native <code>PersistentMessage</code> support also requires <code>iris-persistence</code> in that same server-side Python environment. It is installed automatically with current <code>iris-pex-embedded-python</code> package metadata; for older deployments, install it explicitly:</p>
+<pre><code class="language-bash">python3 -m pip install &quot;iris-persistence&gt;=0.1.0&quot;
+</code></pre>
+<blockquote>
+<p><strong>Recommended init sequence for a fresh remote IRIS instance:</strong>
+```bash</p>
+<h1 id="1-upload-and-compile-the-cls-files-via-atelier-api">1. Upload and compile the .cls files via Atelier API</h1>
+<p>iop -i</p>
+<h1 id="2-install-the-iop-python-package-on-the-iris-server-server-side-once">2. Install the iop Python package on the IRIS server (server-side, once)</h1>
+<h1 id="python3-m-pip-install-iris-pex-embedded-python">python3 -m pip install iris-pex-embedded-python</h1>
+<h1 id="3-now-migrate-your-project">3. Now migrate your project</h1>
+<p>iop -M /path/to/settings.py
+```</p>
+</blockquote>
+<h2 id="test">test</h2>
+<p>The test command is a low-level helper for testing IoP components. You can
+optionally specify a test name, classname, and body.</p>
+<p>Do not use <code>iop --test</code> as the normal way to test Business Services. Test
+services through the runtime director or production runtime API so the deployed
+production context, component settings, and configured targets are used.</p>
+<p>Basic test:</p>
+<pre><code class="language-bash">iop -t
+</code></pre>
+<p>Test with specific classname:</p>
+<pre><code class="language-bash">iop -t MyTest -C MyClass
+</code></pre>
+<p>Test with body:</p>
+<pre><code class="language-bash">iop -t MyTest -C MyClass -B &quot;test body&quot;
+</code></pre>
+<h2 id="export">export</h2>
+<p>The export command export a production.</p>
+<p>If no argument is given, the export command export the default production.</p>
+<pre><code class="language-bash">iop -e
+</code></pre>
+<p>If an argument is given, the export command export the production given in argument.</p>
+<pre><code class="language-bash">iop -e IoP.Production
+</code></pre>
+<p>JSON is the default export format. It is useful for raw inspection and
+round-trip diagnostics, but it is not the recommended brownfield authoring
+artifact.</p>
+<pre><code class="language-bash">iop -e IoP.Production --format json
+</code></pre>
+<p>output:</p>
+<pre><code class="language-bash">{
+    &quot;Production&quot;: {
+        &quot;@Name&quot;: &quot;IoP.Production&quot;,
+        &quot;@TestingEnabled&quot;: &quot;true&quot;,
+        &quot;@LogGeneralTraceEvents&quot;: &quot;false&quot;,
+        &quot;Description&quot;: &quot;&quot;,
+        &quot;ActorPoolSize&quot;: &quot;2&quot;,
+        &quot;Item&quot;: [
+            {
+                &quot;@Name&quot;: &quot;Python.FileOperation&quot;,
+                &quot;@Category&quot;: &quot;&quot;,
+                &quot;@ClassName&quot;: &quot;Python.FileOperation&quot;,
+                &quot;@PoolSize&quot;: &quot;1&quot;,
+                &quot;@Enabled&quot;: &quot;true&quot;,
+                &quot;@Foreground&quot;: &quot;false&quot;,
+                &quot;@Comment&quot;: &quot;&quot;,
+                &quot;@LogTraceEvents&quot;: &quot;true&quot;,
+                &quot;@Schedule&quot;: &quot;&quot;,
+                &quot;Setting&quot;: [
+                    {
+                        &quot;@Target&quot;: &quot;Adapter&quot;,
+                        &quot;@Name&quot;: &quot;Charset&quot;,
+                        &quot;#text&quot;: &quot;utf-8&quot;
+                    },
+                    {
+                        &quot;@Target&quot;: &quot;Adapter&quot;,
+                        &quot;@Name&quot;: &quot;FilePath&quot;,
+                        &quot;#text&quot;: &quot;/irisdev/app/output/&quot;
+                    },
+                    {
+                        &quot;@Target&quot;: &quot;Host&quot;,
+                        &quot;@Name&quot;: &quot;%settings&quot;,
+                        &quot;#text&quot;: &quot;path=/irisdev/app/output/&quot;
+                    }
+                ]
+            }
+        ]
+    }
+}
+</code></pre>
+<p>For brownfield modernization, export a readable Python draft:</p>
+<pre><code class="language-bash">iop -e IoP.Production --format python &gt; production_settings.py
+</code></pre>
+<p>The generated file uses the <code>Production</code> DSL with <code>component(...)</code> and
+<code>connect(...)</code> calls. Review it before migration because
+IRIS export cannot fully recover original Python classes, variable names,
+persistent message declarations, or every dynamic runtime route.</p>
+<p>To generate a class-style declarative draft, use:</p>
+<pre><code class="language-bash">iop -e IoP.Production --format class &gt; production_class_settings.py
+</code></pre>
+<p>The generated file uses <code>Production</code> subclasses with <code>ComponentItem</code>,
+<code>ServiceItem</code>, <code>ProcessItem</code>, <code>OperationItem</code>, and <code>Route</code>. It uses tuples for
+declaration attributes and string class names because exported IRIS metadata
+cannot reliably recover Python class objects. Imported items without explicit
+role metadata are emitted as <code>ComponentItem</code>; review item grouping, Python proxy
+TODOs, and inferred routes before migration.</p>
+<p>You can inspect only the reconstructed route graph with:</p>
+<pre><code class="language-bash">iop -e IoP.Production --format graph
+</code></pre>
+<p>To export the same reconstructed draft graph as Mermaid flowchart text:</p>
+<pre><code class="language-bash">iop -e IoP.Production --format mermaid &gt; production_graph.mmd
+</code></pre>
+<p>Mermaid export groups known services, processes, and operations from left to
+right.</p>
+<h2 id="status">status</h2>
+<p>The status command status a production.</p>
+<p>Status command doesn't take an argument because only one production can be running.</p>
+<pre><code class="language-bash">iop -x 
+</code></pre>
+<p>output :</p>
+<pre><code class="language-bash">{
+    &quot;Production&quot;: &quot;IoP.Production&quot;,
+    &quot;Status&quot;: &quot;stopped&quot;
+}
+</code></pre>
+<p>Status can be :
+- stopped
+- running
+- suspended
+- troubled</p>
+<h2 id="queue">queue</h2>
+<p>The queue command displays runtime queue counters for a production.</p>
+<pre><code class="language-bash">iop --queue IoP.Production
+</code></pre>
+<p>Without an argument, it uses the default production:</p>
+<pre><code class="language-bash">iop --queue
+</code></pre>
+<p>output :</p>
+<pre><code class="language-bash">{
+    &quot;production&quot;: &quot;IoP.Production&quot;,
+    &quot;items&quot;: [
+        {
+            &quot;item&quot;: &quot;FileInput&quot;,
+            &quot;queue_name&quot;: &quot;FileInput&quot;,
+            &quot;count&quot;: 0,
+            &quot;exists&quot;: true
+        }
+    ]
+}
+</code></pre>
+<h2 id="version">version</h2>
+<p>The version command display the version.</p>
+<pre><code class="language-bash">iop -v
+</code></pre>
+<p>output :</p>
+<pre><code class="language-bash">2.3.0
+</code></pre>
+<h2 id="log">log</h2>
+<p>The log command display the log.</p>
+<p>To exit the command, you have to press CTRL+C.</p>
+<pre><code class="language-bash">iop -L
+</code></pre>
+<p>output :</p>
+<pre><code class="language-bash">2021-08-30 15:13:51.000 [IoP.Production] INFO: Starting production
+2021-08-30 15:13:51.000 [IoP.Production] INFO: Starting item Python.FileOperation
+2021-08-30 15:13:51.000 [IoP.Production] INFO: Starting item Python.EmailOperation
+...
+</code></pre>
+<h2 id="remote-mode">Remote mode</h2>
+<p>Since version 3.6.0, the <code>iop</code> CLI can operate against a <strong>remote IRIS instance</strong> (e.g. a Docker container or a server) without requiring a local IRIS installation.  All commands work in both local and remote mode.</p>
+<h3 id="activation">Activation</h3>
+<p>Remote mode is activated automatically through any of these mechanisms (evaluated in priority order):</p>
+<ol>
+<li><strong><code>IOP_URL</code> environment variable</strong> — highest priority.</li>
+<li><strong><code>-R</code> / <code>--remote-settings</code> CLI flag</strong> — path to a settings.py with <code>REMOTE_SETTINGS</code>.</li>
+<li><strong><code>IOP_SETTINGS</code> environment variable</strong> — path to a Python file containing a <code>REMOTE_SETTINGS</code> dict.</li>
+<li><strong><code>-m settings.py</code> file</strong> — when the file passed to the migrate command contains a <code>REMOTE_SETTINGS</code> dict, remote mode is enabled automatically for the entire command.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Variable / flag</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IOP_URL</code></td>
+<td>Base URL of the IRIS web server (e.g. <code>http://localhost:52773</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>-R FILE</code> / <code>--remote-settings FILE</code></td>
+<td>Path to a settings.py containing <code>REMOTE_SETTINGS</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>IOP_USERNAME</code></td>
+<td>IRIS username</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>IOP_PASSWORD</code></td>
+<td>IRIS password</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>IOP_NAMESPACE</code></td>
+<td>IRIS namespace to operate in</td>
+<td><code>USER</code></td>
+</tr>
+<tr>
+<td><code>IOP_VERIFY_SSL</code></td>
+<td>Set to <code>false</code> to disable TLS certificate verification</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>IOP_SETTINGS</code></td>
+<td>Path to a Python settings file containing a <code>REMOTE_SETTINGS</code> dict</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>When none of the above resolve, the CLI operates in local mode (requires an active IRIS session).</p>
+<h3 id="quick-start-with-docker">Quick start with Docker</h3>
+<pre><code class="language-bash"># Point the CLI at the IRIS container
+export IOP_URL=http://localhost:52773
+export IOP_USERNAME=admin
+export IOP_PASSWORD=password
+export IOP_NAMESPACE=USER
+
+iop -x            # production status
+iop -l            # list all productions
+iop -s MyApp.Production   # start a production
+iop -r            # restart
+iop -S            # stop
+iop -k            # kill
+iop -u            # update (hot-reload changed items)
+iop -L            # tail the production log
+iop -q MyApp.Production   # runtime queue counters
+</code></pre>
+<h3 id="settings-file">Settings file</h3>
+<p>You can store remote connection details in a Python <code>REMOTE_SETTINGS</code> dict and reference the file via the <code>-R</code> flag or the <code>IOP_SETTINGS</code> environment variable.</p>
+<p><strong>Using the <code>-R</code> flag (recommended — takes priority over <code>IOP_SETTINGS</code>):</strong></p>
+<pre><code class="language-bash">iop -x -R /path/to/settings.py
+iop -l -R /path/to/settings.py
+iop -M /path/to/settings.py -R /path/to/settings.py   # explicit &gt; migrate fallback
+</code></pre>
+<p><strong>Using the <code>IOP_SETTINGS</code> environment variable:</strong></p>
+<pre><code class="language-bash">export IOP_SETTINGS=/path/to/settings.py
+</code></pre>
+<p>The settings file format is the same either way:</p>
+<pre><code class="language-python"># settings.py - used by both migration and remote CLI
+from iop import Production
+
+
+REMOTE_SETTINGS = {
+    &quot;url&quot;:        &quot;http://iris-server:52773&quot;,
+    &quot;username&quot;:   &quot;admin&quot;,
+    &quot;password&quot;:   &quot;password&quot;,
+    &quot;namespace&quot;:  &quot;USER&quot;,
+    &quot;verify_ssl&quot;: True,
+}
+
+# Optionally also define a production graph for migration.
+prod = Production(&quot;Demo.Production&quot;, testing_enabled=True)
+PRODUCTIONS = [prod]
+</code></pre>
+<p>This is the same file format used by <code>iop -m</code> for migrations, so a single
+<code>settings.py</code> can serve both purposes: describe a production graph and how to
+reach the remote IRIS instance.</p>
+<h3 id="namespace-override">Namespace override</h3>
+<p>You can override the namespace for a single command with the <code>-n</code> / <code>--namespace</code> flag:</p>
+<pre><code class="language-bash">iop -x -n MYNS
+</code></pre>
+<h3 id="improved-test-command">Improved test command</h3>
+<p>In remote mode (and local mode) the <code>-t</code> command accepts a message body either inline or from a file:</p>
+<pre><code class="language-bash"># Inline JSON body
+iop -t Python.MyOperation -C Python.MyRequest -B '{&quot;key&quot;: &quot;value&quot;}'
+
+# Body from a JSON file
+iop -t Python.MyOperation -C Python.MyRequest -B @path/to/body.json
+</code></pre>
+<p>The response is pretty-printed:</p>
+<pre><code>classname: Python.MyResponse
+body:
+{
+    &quot;answer&quot;: 42
+}
+</code></pre>
+<h3 id="disabling-remote-mode">Disabling remote mode</h3>
+<p>Pass <code>--force-local</code> to any command to bypass remote mode entirely, even when <code>IOP_URL</code>, <code>-R</code>, <code>IOP_SETTINGS</code>, or <code>REMOTE_SETTINGS</code> in a settings file would otherwise activate it:</p>
+<pre><code class="language-bash">iop -x --force-local               # status using local IRIS session
+iop -q --force-local               # queue counters using local IRIS session
+iop -M settings.py --force-local   # local migration, ignore REMOTE_SETTINGS
+iop -L --force-local               # tail local log
+iop -x -R settings.py --force-local  # -R is ignored when --force-local is set
+</code></pre>
+<h3 id="current-mode-indicator">Current mode indicator</h3>
+<p>Running <code>iop -h</code> shows whether the CLI is in local or remote mode:</p>
+<pre><code>Mode: REMOTE (http://localhost:52773)
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../cookbooks/fhir-submission-python-client/" class="btn btn-neutral float-left" title="FHIR Submission with a Python Client"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../python-api/" class="btn btn-neutral float-right" title="Python API">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../cookbooks/fhir-submission-python-client/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../python-api/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

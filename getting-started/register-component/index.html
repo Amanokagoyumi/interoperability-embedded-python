@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="grongier@intersystems.com" /><link rel="canonical" href="https://grongierisc.github.io/interoperability-embedded-python/getting-started/register-component/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Register Component - IoP (Interoperability On Python)</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Register Component";
+        var mkdocs_page_input_path = "getting-started/register-component.md";
+        var mkdocs_page_url = "/interoperability-embedded-python/getting-started/register-component/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> IoP (Interoperability On Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting Started</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../first-steps/">First Steps</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Register Component</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#production-graph">Production Graph</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#settings-file-sections">Settings File Sections</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#native-persistent-messages">Native Persistent Messages</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#standalone-bindings">Standalone Bindings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#legacy-production-dictionaries">Legacy Production Dictionaries</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#schemas">Schemas</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#remote-migration">Remote Migration</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#unbinding">Unbinding</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#python-shell-utilities">Python Shell Utilities</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ai-coding/">AI-assisted Coding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../agent-guidance/">Agent Guidance And Skills</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../agents-template/">Reusable AGENTS.md</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../healthcare-ai-coding/">Healthcare AI-assisted Coding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cookbooks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/code-index/">Code Index for Agents</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/hello-world-production/">Hello-world Production</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/ingestion-pipeline/">Ingestion Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/add-business-operation/">Add a BusinessOperation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/add-business-process/">Add a BusinessProcess</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/add-polling-service/">Add a PollingBusinessService</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/production-settings-and-targets/">Production Settings and Targets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/remote-migration/">Remote Migration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/hl7v2-native-input/">HL7v2 Native Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/hl7v2-to-fhir-with-fhir-converter/">HL7v2 to FHIR with fhir-converter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../cookbooks/fhir-submission-python-client/">FHIR Submission with a Python Client</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../command-line/">Command Line Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../python-api/">Python API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../production-change-workflow/">Production Change Workflow</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../rest-api/">REST API (/api/iop)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../component-interaction/">Component Interaction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dtl/">DTL Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../logging/">Logging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../debug/">Debugging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../prod-settings/">Production Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../venv/">Venv Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../wrapper/">Wrapper Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../settings/">Settings</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Contributing</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contributing/">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../code-of-conduct/">Code of Conduct</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../example/">Examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../production-graph/">Production Graph</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../useful-links/">Useful Links</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">About</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../changelog/">Changelog</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../credits/">Credits</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../benchmarks/">Benchmarks</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">IoP (Interoperability On Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Getting Started</li>
+      <li class="breadcrumb-item active">Register Component</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="registering-components">Registering Components</h1>
+<p>Registering a Python component creates an IRIS proxy class that points to the
+Python implementation. The CLI calls this a binding. Removing that proxy class
+is called unbinding or unregistering; it does not delete Python source files or
+production items.</p>
+<p>For new applications, author a Python <code>Production</code> graph and put it in
+<code>PRODUCTIONS</code>. IoP registers the Python component classes used by that graph
+during migration.</p>
+<h2 id="production-graph">Production Graph</h2>
+<p>Create a migration file, usually named <code>settings.py</code>, in your project root:</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+from iop import BusinessOperation, Message, PollingBusinessService, Production, target
+
+
+@dataclass
+class OrderRequest(Message):
+    order_id: str = &quot;&quot;
+
+
+class FileService(PollingBusinessService):
+    Output = target()
+
+    def on_poll(self):
+        self.send_request_async(self.Output, OrderRequest(order_id=&quot;777&quot;))
+
+
+class OrderOperation(BusinessOperation):
+    def on_message(self, request: OrderRequest):
+        self.log_info(f&quot;Received order {request.order_id}&quot;)
+        return request
+
+
+prod = Production(&quot;Demo.Production&quot;, testing_enabled=True)
+file = prod.service(&quot;FileInput&quot;, FileService)
+orders = prod.operation(&quot;OrderOperation&quot;, OrderOperation)
+file.connect(FileService.Output, orders)
+
+PRODUCTIONS = [prod]
+</code></pre>
+<p>Migrate it:</p>
+<pre><code class="language-bash">iop --migrate /path/to/your/project/settings.py
+</code></pre>
+<p>Migration registers the generated IRIS proxy classes for <code>FileService</code> and
+<code>OrderOperation</code>, then saves <code>Demo.Production</code>.</p>
+<p><code>target()</code> declares a configurable outbound target setting on the component
+class. <code>file.connect(FileService.Output, orders)</code> sets that setting to the destination
+component and records the production graph edge.</p>
+<p>When you need to test <code>FileService</code> at runtime, do not use <code>iop --test</code>.
+Business Service tests should go through the runtime director or production
+runtime API so the deployed production context, component settings, and
+configured targets are used.</p>
+<h2 id="settings-file-sections">Settings File Sections</h2>
+<p>A migration file can define these sections:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PRODUCTIONS</code></td>
+<td>Preferred way to register Python-authored production graphs</td>
+</tr>
+<tr>
+<td><code>CLASSES</code></td>
+<td>Standalone or legacy component bindings and native <code>PersistentMessage</code> registrations</td>
+</tr>
+<tr>
+<td><code>SCHEMAS</code></td>
+<td>JSON schemas for DTL support</td>
+</tr>
+<tr>
+<td><code>REMOTE_SETTINGS</code></td>
+<td>Remote IRIS connection settings</td>
+</tr>
+</tbody>
+</table>
+<p>Regular <code>Message</code> and <code>PydanticMessage</code> classes do not go in <code>CLASSES</code>.
+Register them in <code>SCHEMAS</code> only when you need DTL schema support.</p>
+<h2 id="native-persistent-messages">Native Persistent Messages</h2>
+<p>For Python-authored productions, declare native persistent messages on the
+<code>Production</code> object:</p>
+<pre><code class="language-python">from iop import Field, PersistentMessage, Production
+
+
+class OrderMessage(PersistentMessage):
+    OrderId: str = Field(required=True)
+
+
+prod = Production(&quot;Demo.Production&quot;)
+prod.message(&quot;Demo.Msg.OrderMessage&quot;, OrderMessage)
+
+PRODUCTIONS = [prod]
+</code></pre>
+<p>You can also register a native <code>PersistentMessage</code> in <code>CLASSES</code>. In this legacy
+form, the dictionary key is the generated IRIS message body class name:</p>
+<pre><code class="language-python">from msg import OrderMessage
+
+
+CLASSES = {
+    &quot;Demo.Msg.OrderMessage&quot;: OrderMessage,
+}
+</code></pre>
+<h2 id="standalone-bindings">Standalone Bindings</h2>
+<p>Use <code>CLASSES</code> when you need to create an IRIS proxy class without putting the
+component in a Python <code>Production</code> graph, usually for standalone bindings or
+legacy migration files:</p>
+<pre><code class="language-python">from bo import FileOperation
+from bs import RedditService
+
+
+CLASSES = {
+    &quot;Python.RedditService&quot;: RedditService,
+    &quot;Python.FileOperation&quot;: FileOperation,
+}
+</code></pre>
+<p><code>CLASSES</code> values can be Python classes, imported modules, or dictionaries that
+point at source files:</p>
+<pre><code class="language-python">CLASSES = {
+    &quot;Python.RedditService&quot;: {
+        &quot;module&quot;: &quot;bs&quot;,
+        &quot;class&quot;: &quot;RedditService&quot;,
+        &quot;path&quot;: &quot;/irisdev/app/src/python/demo/&quot;,
+    },
+    &quot;Python.Package&quot;: {
+        &quot;path&quot;: &quot;/irisdev/app/src/python/demo/&quot;,
+    },
+}
+</code></pre>
+<h2 id="legacy-production-dictionaries">Legacy Production Dictionaries</h2>
+<p>Raw production dictionaries are still accepted for compatibility and for JSON
+export round trips. Prefer <code>Production</code> objects for new Python-authored
+topology.</p>
+<p>Minimal legacy form:</p>
+<pre><code class="language-python">PRODUCTIONS = [
+    {
+        &quot;Demo.Production&quot;: {
+            &quot;Item&quot;: [
+                {
+                    &quot;@Name&quot;: &quot;FileOperation&quot;,
+                    &quot;@ClassName&quot;: &quot;Python.FileOperation&quot;,
+                }
+            ]
+        }
+    }
+]
+</code></pre>
+<p>Legacy production dictionaries use the same keys as exported IRIS production
+XML, such as <code>@Name</code>, <code>@ClassName</code>, <code>@PoolSize</code>, <code>@Enabled</code>, and <code>Setting</code>.</p>
+<h2 id="schemas">Schemas</h2>
+<p>Register JSON schemas for DTL transformations with <code>SCHEMAS</code>:</p>
+<pre><code class="language-python">from msg import RedditPost
+
+
+SCHEMAS = [RedditPost]
+</code></pre>
+<h2 id="remote-migration">Remote Migration</h2>
+<p>Add <code>REMOTE_SETTINGS</code> when migration should run against a remote IRIS instance:</p>
+<pre><code class="language-python">REMOTE_SETTINGS = {
+    &quot;url&quot;: &quot;http://localhost:8080&quot;,
+    &quot;username&quot;: &quot;admin&quot;,
+    &quot;password&quot;: &quot;password&quot;,
+    &quot;namespace&quot;: &quot;IRISAPP&quot;,
+}
+</code></pre>
+<p>If the remote instance uses HTTPS with a self-signed certificate, disable SSL
+verification only in development or trusted environments:</p>
+<pre><code class="language-python">REMOTE_SETTINGS = {
+    &quot;url&quot;: &quot;https://localhost:8443&quot;,
+    &quot;username&quot;: &quot;admin&quot;,
+    &quot;password&quot;: &quot;password&quot;,
+    &quot;namespace&quot;: &quot;IRISAPP&quot;,
+    &quot;verify_ssl&quot;: False,
+}
+</code></pre>
+<p>Force local migration even when <code>REMOTE_SETTINGS</code> is present:</p>
+<pre><code class="language-bash">iop --migrate /path/to/settings.py --force-local
+</code></pre>
+<h2 id="unbinding">Unbinding</h2>
+<p>If the wrong IRIS class name was used, remove the generated proxy class:</p>
+<pre><code class="language-bash">iop --unbind Python.WrongOperation
+</code></pre>
+<p>If a production item still uses that class, unbind fails and reports the
+production item references. Remove or change those items before unbinding.</p>
+<p>List generated proxy class bindings:</p>
+<pre><code class="language-bash">iop --bindings
+iop --bindings --unused
+</code></pre>
+<h2 id="python-shell-utilities">Python Shell Utilities</h2>
+<p>The Python utility functions remain available for scripting standalone
+bindings and legacy/manual registration. The migration-file workflow with a
+<code>Production</code> object in <code>PRODUCTIONS</code> is preferred for normal projects, and it
+registers graph component classes automatically.</p>
+<pre><code class="language-python">from iop import bind_component, register_component
+
+
+register_component(
+    &quot;bo&quot;,
+    &quot;FileOperation&quot;,
+    &quot;/irisdev/app/src/python/demo/&quot;,
+    1,
+    &quot;Python.FileOperation&quot;,
+)
+
+bind_component(
+    &quot;bo&quot;,
+    &quot;FileOperation&quot;,
+    &quot;/irisdev/app/src/python/demo/&quot;,
+    1,
+    &quot;Python.FileOperation&quot;,
+)
+</code></pre>
+<p>Remove a binding from Python:</p>
+<pre><code class="language-python">from iop import unbind_component, unregister_component
+
+
+unregister_component(&quot;Python.FileOperation&quot;)
+unbind_component(&quot;Python.FileOperation&quot;)
+</code></pre>
+<p>Scan a file or folder for component classes:</p>
+<pre><code class="language-python">from iop import Utils
+
+
+Utils.register_file(&quot;/irisdev/app/src/python/demo/bo.py&quot;, 1, &quot;Python&quot;)
+Utils.register_folder(&quot;/irisdev/app/src/python/demo/&quot;, 1, &quot;Python&quot;)
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../first-steps/" class="btn btn-neutral float-left" title="First Steps"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../ai-coding/" class="btn btn-neutral float-right" title="AI-assisted Coding">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../first-steps/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../ai-coding/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

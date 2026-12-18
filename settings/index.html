@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="grongier@intersystems.com" /><link rel="canonical" href="https://grongierisc.github.io/interoperability-embedded-python/settings/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Settings - IoP (Interoperability On Python)</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Settings";
+        var mkdocs_page_input_path = "settings.md";
+        var mkdocs_page_url = "/interoperability-embedded-python/settings/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> IoP (Interoperability On Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting Started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-steps/">First Steps</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/register-component/">Register Component</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai-coding/">AI-assisted Coding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../agent-guidance/">Agent Guidance And Skills</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../agents-template/">Reusable AGENTS.md</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../healthcare-ai-coding/">Healthcare AI-assisted Coding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cookbooks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/code-index/">Code Index for Agents</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hello-world-production/">Hello-world Production</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/ingestion-pipeline/">Ingestion Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-business-operation/">Add a BusinessOperation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-business-process/">Add a BusinessProcess</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/add-polling-service/">Add a PollingBusinessService</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/production-settings-and-targets/">Production Settings and Targets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/remote-migration/">Remote Migration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hl7v2-native-input/">HL7v2 Native Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/hl7v2-to-fhir-with-fhir-converter/">HL7v2 to FHIR with fhir-converter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cookbooks/fhir-submission-python-client/">FHIR Submission with a Python Client</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../command-line/">Command Line Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../python-api/">Python API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../production-change-workflow/">Production Change Workflow</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rest-api/">REST API (/api/iop)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../component-interaction/">Component Interaction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dtl/">DTL Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../logging/">Logging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../debug/">Debugging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../prod-settings/">Production Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../venv/">Venv Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wrapper/">Wrapper Support</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Settings</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#quick-start">Quick Start</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#import-behavior">Import Behavior</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#configuration-sections">Configuration Sections</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#classes-section">CLASSES Section</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#basic-usage">Basic Usage</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#productions-section">PRODUCTIONS Section</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#pythonic-production">Pythonic Production</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#legacy-production-dictionaries">Legacy Production Dictionaries</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#minimal-legacy-dictionary">Minimal Legacy Dictionary</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#full-legacy-dictionary">Full Legacy Dictionary</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#schemas-section">SCHEMAS Section</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#remote_settings-section">REMOTE_SETTINGS Section</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#complete-example">Complete Example</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#best-practices">Best Practices</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Contributing</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../code-of-conduct/">Code of Conduct</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../example/">Examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../production-graph/">Production Graph</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../useful-links/">Useful Links</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">About</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../changelog/">Changelog</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../credits/">Credits</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../benchmarks/">Benchmarks</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">IoP (Interoperability On Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">API documentation</li>
+      <li class="breadcrumb-item active">Settings</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="settings-configuration">Settings Configuration</h1>
+<p>The migration file is the central configuration file for applying Python IOP
+configuration to IRIS. It is commonly named <code>settings.py</code>, but it can be any
+Python file, such as a single-file production named <code>demo.py</code>. It defines
+classes, productions, schemas, and remote connection settings.</p>
+<p>In this documentation, <strong>migrate</strong> means applying the file to IRIS. <strong>Bind</strong> or
+<strong>register</strong> means creating an IRIS proxy class for a Python component.
+<strong>Unbind</strong> or <strong>unregister</strong> means removing that generated proxy class. Unbind
+does not delete Python source files or production items.</p>
+<h2 id="quick-start">Quick Start</h2>
+<p>Create a migration file in your project root:</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+from iop import BusinessOperation, Message, PollingBusinessService, Production, target
+
+
+@dataclass
+class HelloRequest(Message):
+    text: str = &quot;Hello from IoP&quot;
+
+
+class HelloService(PollingBusinessService):
+    Output = target()
+
+    def on_poll(self):
+        self.send_request_async(self.Output, HelloRequest())
+
+
+class HelloOperation(BusinessOperation):
+    def on_message(self, request: HelloRequest):
+        self.log_info(request.text)
+        return request
+
+
+prod = Production(&quot;Demo.Production&quot;, testing_enabled=True)
+service = prod.service(&quot;HelloService&quot;, HelloService)
+operation = prod.operation(&quot;HelloOperation&quot;, HelloOperation)
+service.connect(HelloService.Output, operation)
+
+PRODUCTIONS = [prod]
+</code></pre>
+<p>Apply the migration file:</p>
+<pre><code class="language-bash">iop --migrate /path/to/your/project/settings.py
+# or
+iop --migrate /path/to/your/project/demo.py
+</code></pre>
+<p>Migration registers component classes declared in the <code>Production</code> graph. If
+you use a standalone binding or legacy <code>CLASSES</code> entry with the wrong IRIS proxy
+class name, remove that binding with:</p>
+<pre><code class="language-bash">iop --unbind Python.MyBusinessOperation
+</code></pre>
+<h2 id="import-behavior">Import Behavior</h2>
+<p>IoP loads the migration file as a file-based Python module. The directory
+containing that file is temporarily placed first on <code>sys.path</code> while the file
+is imported. Treat the directory containing <code>settings.py</code> or <code>demo.py</code> as the
+project import root for migration.</p>
+<p>Keep production code in modules or packages reachable from that directory and
+import it normally:</p>
+<pre><code class="language-python"># settings.py next to production.py
+from production import prod
+
+PRODUCTIONS = [prod]
+</code></pre>
+<p>For a packaged application, keep the package next to the migration file and use
+package imports:</p>
+<pre><code class="language-python"># settings.py next to myapp/
+from myapp.production import prod
+
+PRODUCTIONS = [prod]
+</code></pre>
+<p>Do not require users or agents to set <code>PYTHONPATH</code> to make migration imports
+work. Do not patch <code>os.environ["PYTHONPATH"]</code> or global <code>sys.path</code> in
+application code to hide import problems. Fix imports by changing the project
+layout or import statements relative to the migration file location.</p>
+<h2 id="configuration-sections">Configuration Sections</h2>
+<p>The migration file supports four main sections:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PRODUCTIONS</code></td>
+<td>Define Python-authored production graphs with <code>Production</code> objects</td>
+</tr>
+<tr>
+<td><code>CLASSES</code></td>
+<td>Define standalone component bindings, native <code>PersistentMessage</code> classes, and legacy bindings</td>
+</tr>
+<tr>
+<td><code>SCHEMAS</code></td>
+<td>Register message schemas for DTL</td>
+</tr>
+<tr>
+<td><code>REMOTE_SETTINGS</code></td>
+<td>Configure remote IRIS connections</td>
+</tr>
+</tbody>
+</table>
+<h2 id="classes-section">CLASSES Section</h2>
+<p>Use <code>CLASSES</code> for standalone component bindings that are not declared in a
+Python <code>Production</code> graph. New Python-authored productions usually do not need
+component entries in <code>CLASSES</code>; migration registers component classes from the
+<code>Production</code> graph.</p>
+<h3 id="basic-usage">Basic Usage</h3>
+<pre><code class="language-python">import bo
+from bs import RedditService
+
+CLASSES = {
+    'Python.RedditService': RedditService,
+    'Python.FileOperation': bo.FileOperation,
+}
+</code></pre>
+<p><code>CLASSES</code> also registers native <code>PersistentMessage</code> schemas. In this case, the key is the generated IRIS message body classname:</p>
+<pre><code class="language-python">from msg import OrderMessage
+
+CLASSES = {
+    &quot;Demo.Msg.OrderMessage&quot;: OrderMessage,
+}
+</code></pre>
+<p>For Python-authored productions, you can declare native messages on the
+<code>Production</code> object instead:</p>
+<pre><code class="language-python">from iop import Field, PersistentMessage, Production
+
+
+class OrderMessage(PersistentMessage):
+    OrderId: str = Field(required=True)
+
+
+prod = Production(&quot;Demo.Production&quot;)
+prod.message(&quot;Demo.Msg.OrderMessage&quot;, OrderMessage)
+
+PRODUCTIONS = [prod]
+</code></pre>
+<p>Regular <code>Message</code> and <code>PydanticMessage</code> classes do not go in <code>CLASSES</code> or
+native message registration. Add them to <code>SCHEMAS</code> only when you need DTL schema
+support.</p>
+<h2 id="productions-section">PRODUCTIONS Section</h2>
+<p>Define complete production configurations with multiple components.</p>
+<h3 id="pythonic-production">Pythonic Production</h3>
+<p>You can define productions with <code>Production</code> objects instead of raw dictionaries.
+This is the authoring DSL for Python-defined topology: items, ports, settings,
+and connections are declared in Python, then migration emits the same IRIS
+production definition shape as the legacy dictionary format.</p>
+<p>Python <code>Production</code> is the source of truth for Python-authored topology. IRIS
+remains the runtime source of truth. Imported graphs are operational
+reconstructions until metadata persistence makes round-trip fidelity possible.</p>
+<p>The topology is modeled as a directed multigraph of possible communication
+routes. A route edge is not a DAG execution dependency; it says that a component
+may communicate with another component through a target setting or runtime route.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+from iop import BusinessOperation, Message, PollingBusinessService, Production, target
+
+
+@dataclass
+class OrderRequest(Message):
+    order_id: str = &quot;&quot;
+
+
+class FileService(PollingBusinessService):
+    Output = target()
+
+    def on_poll(self):
+        return self.send_request_sync(
+            self.Output,
+            OrderRequest(order_id=&quot;777&quot;),
+        )
+
+
+class OrderOperation(BusinessOperation):
+    def on_message(self, request):
+        return request
+
+
+prod = Production(&quot;Demo.Production&quot;, testing_enabled=True)
+file = prod.service(&quot;FileInput&quot;, FileService)
+orders = prod.operation(OrderOperation)
+file.connect(FileService.Output, orders)
+
+PRODUCTIONS = [prod]
+</code></pre>
+<p><code>target()</code> declares an outbound target setting on the component class.
+<code>component.connect(ComponentClass.Target, destination)</code> sets that setting to the destination component and
+records graph edges available to Python.</p>
+<p>Pass a production item name as the first <code>target()</code> argument when a route should
+have a default target without an explicit <code>prod.connect(...)</code> call:</p>
+<pre><code class="language-python">class FileService(PollingBusinessService):
+    Output = target(&quot;OrderOperation&quot;)
+
+
+prod = Production(&quot;Demo.Production&quot;, testing_enabled=True)
+file = prod.service(&quot;FileInput&quot;, FileService)
+orders = prod.operation(&quot;OrderOperation&quot;, OrderOperation)
+</code></pre>
+<p>The default becomes the generated IRIS property initial expression, populates
+the component Host setting, and is recorded as a graph edge once the named
+target item exists. An explicit Host setting or <code>prod.connect(...)</code> overrides
+the class default.</p>
+<p>You can also write the same production as a class declaration. The class is a
+template; put an instance in <code>PRODUCTIONS</code>.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+from iop import (
+    BusinessOperation,
+    Message,
+    OperationItem,
+    PollingBusinessService,
+    Production,
+    Route,
+    ServiceItem,
+    target,
+)
+
+
+@dataclass
+class OrderRequest(Message):
+    order_id: str = &quot;&quot;
+
+
+class FileService(PollingBusinessService):
+    Output = target()
+
+    def on_poll(self):
+        return self.send_request_sync(
+            self.Output,
+            OrderRequest(order_id=&quot;777&quot;),
+        )
+
+
+class OrderOperation(BusinessOperation):
+    def on_message(self, request):
+        return request
+
+
+ORDER_OPERATION = OperationItem(&quot;OrderOperation&quot;, OrderOperation)
+
+
+class DemoProduction(Production):
+    name = &quot;Demo.Production&quot;
+    testing_enabled = True
+
+    services = (
+        ServiceItem(
+            &quot;FileInput&quot;,
+            FileService,
+            routes=(Route(FileService.Output, ORDER_OPERATION),),
+        ),
+    )
+    operations = (ORDER_OPERATION,)
+
+
+PRODUCTIONS = [DemoProduction()]
+</code></pre>
+<p>For existing IRIS classes, use the IRIS class name string:</p>
+<pre><code class="language-python">FILE_OUT = OperationItem(&quot;FileOut&quot;, &quot;EnsLib.File.PassthroughOperation&quot;)
+
+
+class FileProduction(Production):
+    name = &quot;Demo.FileProduction&quot;
+
+    services = (
+        ServiceItem(
+            &quot;FileIn&quot;,
+            &quot;EnsLib.File.PassthroughService&quot;,
+            adapter_settings={&quot;FilePath&quot;: &quot;/tmp/in&quot;},
+            routes=(Route(&quot;TargetConfigNames&quot;, FILE_OUT),),
+        ),
+    )
+    operations = (FILE_OUT,)
+
+
+PRODUCTIONS = [FileProduction()]
+</code></pre>
+<p><code>target()</code> declares the outbound target setting on the Python component class.
+<code>Route(FileService.Output, ORDER_OPERATION)</code> wires that setting to a production
+item. This is the class-style equivalent of <code>file.connect(FileService.Output, orders)</code>.</p>
+<p>For Python component classes, prefer the descriptor form
+<code>Route(FileService.Output, ...)</code>. For existing IRIS classes, use the IRIS
+setting name string, for example <code>Route("TargetConfigNames", "FileOut")</code>.</p>
+<p><code>Route(target_setting, targets)</code> owns the route Host setting and records graph edges.
+<code>targets</code> can be an item declaration, a string item name, or a sequence for
+fan-out.
+Use <code>settings</code> or <code>host_settings</code> only for non-route Host settings. If a route
+target setting is also present in Host settings, migration raises an error so
+the route stays explicit.</p>
+<p>Use tuples for class-level <code>services</code>, <code>processes</code>, <code>operations</code>, and route
+lists. Lists still work, but tuples avoid accidental mutation of shared class
+attributes.</p>
+<p>You can also author the same topology progressively:</p>
+<pre><code class="language-python">prod = (
+    Production(&quot;Demo.Production&quot;)
+    .testing()
+    .actor_pool(2)
+    .describe(&quot;Order ingestion&quot;)
+)
+
+orders = prod.operation(OrderOperation)
+
+file = (
+    prod.service(&quot;FileInput&quot;, FileService)
+    .pool(2)
+    .host_setting(&quot;Limit&quot;, 10)
+    .adapter_setting(&quot;Charset&quot;, &quot;utf-8&quot;)
+    .connect(&quot;Output&quot;, orders)
+)
+
+PRODUCTIONS = [prod]
+</code></pre>
+<p>Progressive methods mutate the same <code>Production</code> and <code>ComponentRef</code> objects.
+There is no separate public builder.</p>
+<p>You can also reference existing ObjectScript or built-in IRIS components by
+class name. These classes are not registered as Python components.</p>
+<pre><code class="language-python">prod = Production(&quot;Demo.Production&quot;)
+file = prod.service(&quot;FileIn&quot;, class_name=&quot;EnsLib.File.PassthroughService&quot;)
+out = prod.operation(&quot;FileOut&quot;, class_name=&quot;EnsLib.File.PassthroughOperation&quot;)
+
+prod.connect(file.target_setting(&quot;TargetConfigNames&quot;), out)
+</code></pre>
+<p><code>ComponentRef.component_class</code> is the Python business host implementation class.
+Adapter metadata is separate and exposed through <code>adapter_class_name</code>.
+For Python adapter classes that should be registered automatically, pass
+<code>adapter_class=...</code> when declaring the production item. The business host class
+must still declare the adapter type with <code>get_adapter_type()</code> because IRIS stores
+that adapter on the generated host class, not in production item XML.</p>
+<p>Existing IRIS productions can be fetched back into the Python model:</p>
+<pre><code class="language-python">prod = Production.from_iris(&quot;Demo.Production&quot;)
+print(prod.graph())
+</code></pre>
+<p><code>from_iris()</code> reads the exported production definition and uses IRIS
+<code>OnGetConnections</code> data when available. If runtime connection data cannot be
+read, it falls back to Host settings whose value names another production item.
+If runtime discovery returns no targets for an item, Host settings are still
+used to draw inferred possible routes.
+When available, runtime connection export also supplies adapter metadata such
+as <code>adapter_class_name</code>; for loaded Python host classes this can also be
+inferred from <code>get_adapter_type()</code>.
+The fetched graph is an operational reconstruction, not a replacement for the
+Python source. Python class objects are not recoverable from IRIS unless they
+are also present in the Python source.</p>
+<p>Runtime queue counters are separate from the authoring graph:</p>
+<pre><code class="language-python">prod = Production.from_iris(&quot;Demo.Production&quot;)
+queues = prod.queue()
+</code></pre>
+<p>Queue data is point-in-time runtime information from IRIS. It is not serialized
+by <code>prod.to_dict()</code> and does not change migration output. <code>prod.queue_info()</code>
+remains available as a compatibility alias.</p>
+<p>Diffing is explicit and directional:</p>
+<pre><code class="language-python">delta = prod.diff()
+print(delta)
+</code></pre>
+<p>With no argument, <code>diff()</code> imports the deployed IRIS production and reports the
+changes needed to make that runtime reconstruction match the Python
+<code>Production</code> object. You can also pass another <code>Production</code> or an exported
+production dictionary: <code>prod.diff(other_prod)</code>.</p>
+<p><code>diff()</code> compares the deployable production shape and ignores route import
+metadata when the IRIS settings are equivalent. Use <code>prod.graph_diff(...)</code> to
+compare graph metadata such as whether a route was authored in Python, imported
+from runtime <code>OnGetConnections</code>, or inferred from Host settings.</p>
+<p><code>prod.test_component("Item.TargetSetting", message)</code> resolves from the current
+<code>Production</code> object graph only. If you want to test a production that already
+exists in IRIS, use <code>Production.from_iris(...)</code> first and call
+<code>test_component()</code> on the imported operational reconstruction. <code>prod.test(...)</code>
+remains available as a compatibility alias. For Business Services, use this
+production/director runtime path instead of <code>iop --test</code>.</p>
+<p>Lifecycle methods are scoped to the production object. <code>prod.stop()</code>,
+<code>prod.restart()</code>, <code>prod.kill()</code>, and <code>prod.update()</code> verify that IRIS currently
+points at the same production before invoking the underlying IRIS lifecycle
+operation.</p>
+<p>Component-level runtime management is also available:</p>
+<pre><code class="language-python">orders = prod.component_ref(&quot;OrderOperation&quot;)
+info = orders.inspect()
+orders.stop()
+orders.start()
+orders.restart()
+orders.test(OrderRequest(order_id=&quot;123&quot;))
+
+# equivalent production-level calls
+info = prod.inspect_component(&quot;OrderOperation&quot;)
+prod.stop_component(&quot;OrderOperation&quot;)
+prod.start_component(&quot;OrderOperation&quot;)
+prod.restart_component(file.Output)
+</code></pre>
+<p><code>inspect_component(...)</code> returns the component definition, incoming/outgoing
+routes, queue counters when available, and the current runtime production
+status. Component start/stop/restart is scoped to the same production object.
+<code>ComponentRef</code> is a Python handle to a production item, not the live IRIS host
+instance.</p>
+<h3 id="legacy-production-dictionaries">Legacy Production Dictionaries</h3>
+<p>Raw production dictionaries are still accepted for compatibility and export
+round trips. Prefer <code>Production</code> objects for new Python-authored topology.</p>
+<h4 id="minimal-legacy-dictionary">Minimal Legacy Dictionary</h4>
+<pre><code class="language-python">PRODUCTIONS = [
+    {
+        'MyApp.Production': {
+            &quot;@Name&quot;: &quot;MyApp.Production&quot;,
+            &quot;Item&quot;: [
+                {
+                    &quot;@Name&quot;: &quot;FileProcessor&quot;,
+                    &quot;@ClassName&quot;: &quot;Python.FileOperation&quot;,
+                },
+                {
+                    &quot;@Name&quot;: &quot;EmailSender&quot;, 
+                    &quot;@ClassName&quot;: &quot;Python.EmailOperation&quot;
+                }
+            ]
+        }
+    }
+]
+</code></pre>
+<h4 id="full-legacy-dictionary">Full Legacy Dictionary</h4>
+<pre><code class="language-python">import os
+from bo import FileOperation
+
+PRODUCTIONS = [
+    {
+        'Demo.Production': {
+            &quot;@Name&quot;: &quot;Demo.Production&quot;,
+            &quot;@TestingEnabled&quot;: &quot;true&quot;,
+            &quot;@LogGeneralTraceEvents&quot;: &quot;false&quot;,
+            &quot;Description&quot;: &quot;Sample production for demonstration&quot;,
+            &quot;ActorPoolSize&quot;: &quot;2&quot;,
+            &quot;Item&quot;: [
+                {
+                    &quot;@Name&quot;: &quot;FileProcessor&quot;,
+                    &quot;@ClassName&quot;: &quot;Python.FileOperation&quot;,
+                    &quot;@PoolSize&quot;: &quot;1&quot;,
+                    &quot;@Enabled&quot;: &quot;true&quot;,
+                    &quot;@LogTraceEvents&quot;: &quot;true&quot;,
+                    &quot;Setting&quot;: {
+                        &quot;@Target&quot;: &quot;Host&quot;,
+                        &quot;@Name&quot;: &quot;%settings&quot;,
+                        &quot;#text&quot;: f&quot;path={os.environ.get('DATA_PATH', '/tmp')}&quot;
+                    }
+                }
+            ]
+        }
+    }
+]
+</code></pre>
+<p><strong>Production Attributes:</strong>
+- <code>@Name</code>: Production display name
+- <code>@TestingEnabled</code>: Enable testing mode (<code>"true"</code>/<code>"false"</code>)
+- <code>@LogGeneralTraceEvents</code>: Enable general logging
+- <code>ActorPoolSize</code>: Number of concurrent actors</p>
+<p><strong>Item Attributes:</strong>
+- <code>@Name</code>: Component instance name
+- <code>@ClassName</code>: IRIS class name or class reference
+- <code>@PoolSize</code>: Component pool size
+- <code>@Enabled</code>: Enable/disable component
+- <code>@LogTraceEvents</code>: Enable component-specific logging
+- <code>Setting</code>: Component configuration settings</p>
+<h2 id="schemas-section">SCHEMAS Section</h2>
+<p>Register message schemas for Data Transformation Language (DTL) operations.</p>
+<pre><code class="language-python">from msg import RedditPost, UserProfile
+
+SCHEMAS = [RedditPost, UserProfile]
+</code></pre>
+<h2 id="remote_settings-section">REMOTE_SETTINGS Section</h2>
+<p>Configure connections to remote IRIS instances for component migration.</p>
+<pre><code class="language-python">REMOTE_SETTINGS = {
+    &quot;url&quot;: &quot;http://localhost:8080&quot;,           # Required
+    &quot;username&quot;: &quot;admin&quot;,                      # Optional
+    &quot;password&quot;: &quot;password&quot;,                    # Optional  
+    &quot;namespace&quot;: &quot;IRISAPP&quot;,                   # Optional (default: &quot;USER&quot;)
+    &quot;remote_folder&quot;: &quot;&quot;,                      # Optional (default: folder of the routine database)
+    &quot;package&quot;: &quot;python&quot;,                      # Optional (default: &quot;python&quot;)
+    &quot;verify_ssl&quot;: True                        # Optional (default: True)
+}
+</code></pre>
+<p><strong>Configuration Options:</strong>
+- <code>url</code>: Remote IRIS instance URL (required)
+- <code>username</code>: Authentication username
+- <code>password</code>: Authentication password<br />
+- <code>namespace</code>: Target namespace for components
+- <code>remote_folder</code>: Remote storage folder
+- <code>package</code>: Package name for components
+- <code>verify_ssl</code>: Enable/disable SSL verification</p>
+<h2 id="complete-example">Complete Example</h2>
+<pre><code class="language-python">import os
+from dataclasses import dataclass
+
+from iop import BusinessOperation, Message, PollingBusinessService, Production, target
+
+
+@dataclass
+class RedditPost(Message):
+    title: str = &quot;&quot;
+    url: str = &quot;&quot;
+
+
+class RedditService(PollingBusinessService):
+    Output = target()
+    Limit: int = 10
+
+    def on_poll(self):
+        self.send_request_async(
+            self.Output,
+            RedditPost(title=&quot;Latest post&quot;, url=&quot;https://example.invalid/post&quot;),
+        )
+
+
+class FileOperation(BusinessOperation):
+    def on_message(self, request: RedditPost):
+        self.log_info(f&quot;Exporting {request.title}&quot;)
+        return request
+
+
+# Remote connection settings
+REMOTE_SETTINGS = {
+    &quot;url&quot;: &quot;http://iris-server:8080&quot;,
+    &quot;username&quot;: &quot;admin&quot;,
+    &quot;password&quot;: &quot;password&quot;,
+    &quot;namespace&quot;: &quot;IRISAPP&quot;
+}
+
+# Optional DTL schema registration
+SCHEMAS = [RedditPost]
+
+# Production graph
+prod = (
+    Production(&quot;Reddit.Production&quot;, testing_enabled=True)
+    .actor_pool(3)
+    .describe(&quot;Reddit processing pipeline&quot;)
+)
+
+feed = (
+    prod.service(&quot;RedditFeed&quot;, RedditService)
+    .host_setting(&quot;Limit&quot;, int(os.environ.get(&quot;REDDIT_LIMIT&quot;, &quot;10&quot;)))
+)
+exporter = prod.operation(&quot;FileExporter&quot;, FileOperation)
+feed.connect(RedditService.Output, exporter)
+
+PRODUCTIONS = [prod]
+</code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<ol>
+<li><strong>Use descriptive names</strong> for components and productions</li>
+<li><strong>Import modules at the top</strong> of your settings file</li>
+<li><strong>Use environment variables</strong> for sensitive data and paths</li>
+<li><strong>Group related components</strong> in the same production</li>
+<li><strong>Enable logging</strong> during development and testing</li>
+<li><strong>Document complex productions</strong> with clear descriptions</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../wrapper/" class="btn btn-neutral float-left" title="Wrapper Support"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../contributing/" class="btn btn-neutral float-right" title="Contributing">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../wrapper/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../contributing/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

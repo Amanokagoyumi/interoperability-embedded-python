@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="grongier@intersystems.com" /><link rel="canonical" href="https://grongierisc.github.io/interoperability-embedded-python/cookbooks/ingestion-pipeline/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Ingestion Pipeline - IoP (Interoperability On Python)</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Ingestion Pipeline";
+        var mkdocs_page_input_path = "cookbooks/ingestion-pipeline.md";
+        var mkdocs_page_url = "/interoperability-embedded-python/cookbooks/ingestion-pipeline/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> IoP (Interoperability On Python)
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting Started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-steps/">First Steps</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/register-component/">Register Component</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ai-coding/">AI-assisted Coding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../agent-guidance/">Agent Guidance And Skills</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../agents-template/">Reusable AGENTS.md</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../healthcare-ai-coding/">Healthcare AI-assisted Coding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cookbooks</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../code-index/">Code Index for Agents</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../hello-world-production/">Hello-world Production</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Ingestion Pipeline</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#when-to-use-this">When To Use This</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#required-architecture">Required Architecture</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#implementation-workflow">Implementation Workflow</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#testing">Testing</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#completion-evidence">Completion Evidence</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#common-mistakes">Common Mistakes</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../add-business-operation/">Add a BusinessOperation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../add-business-process/">Add a BusinessProcess</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../add-polling-service/">Add a PollingBusinessService</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../production-settings-and-targets/">Production Settings and Targets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../remote-migration/">Remote Migration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../hl7v2-native-input/">HL7v2 Native Input</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../hl7v2-to-fhir-with-fhir-converter/">HL7v2 to FHIR with fhir-converter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fhir-submission-python-client/">FHIR Submission with a Python Client</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../command-line/">Command Line Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../python-api/">Python API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../production-change-workflow/">Production Change Workflow</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../rest-api/">REST API (/api/iop)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../component-interaction/">Component Interaction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dtl/">DTL Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../logging/">Logging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../debug/">Debugging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../prod-settings/">Production Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../venv/">Venv Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../wrapper/">Wrapper Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../settings/">Settings</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Contributing</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contributing/">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../code-of-conduct/">Code of Conduct</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../example/">Examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../production-graph/">Production Graph</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../useful-links/">Useful Links</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">About</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../changelog/">Changelog</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../credits/">Credits</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../benchmarks/">Benchmarks</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">IoP (Interoperability On Python)</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Cookbooks</li>
+      <li class="breadcrumb-item active">Ingestion Pipeline</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="cookbook-build-a-source-to-destination-ingestion-pipeline">Cookbook: Build A Source-To-Destination Ingestion Pipeline</h1>
+<h2 id="when-to-use-this">When To Use This</h2>
+<p>Use this cookbook for a complete production that polls or receives data from a
+source, applies application logic, and writes or submits it to a destination.
+Read the polling-service, business-process, and business-operation cookbooks as
+well; this workflow spans all three boundaries.</p>
+<h2 id="required-architecture">Required Architecture</h2>
+<p>Model the default graph as:</p>
+<pre><code class="language-text">PollingBusinessService -&gt; BusinessProcess -&gt; BusinessOperation
+source acquisition        validation,        destination effect
+and data message           transform, route   such as persistence
+</code></pre>
+<ul>
+<li>The service performs acquisition from the source it is configured to poll.
+  HTTP scraping, file reads, and source-database reads belong here.</li>
+<li>The service emits a data-bearing <code>Message</code>, not an empty command asking a
+  downstream operation to fetch.</li>
+<li>The process validates, normalizes, transforms, deduplicates, or routes the
+  acquired data.</li>
+<li>The operation receives processed data and owns destination effects such as an
+  <code>iris-persistence</code> write.</li>
+<li>A direct <code>service -&gt; operation</code> graph is acceptable only for a genuinely
+  trivial pass-through. State the reason when omitting the process.</li>
+</ul>
+<h2 id="implementation-workflow">Implementation Workflow</h2>
+<ol>
+<li>Inspect the existing graph, dependency manifest, tests, Docker or Compose
+   files, initialization entrypoint, and documented run commands.</li>
+<li>Write down the source, destination, component roles, messages, graph edges,
+   and observable end-to-end result.</li>
+<li>Define typed messages for acquired and processed data.</li>
+<li>Implement the polling service so <code>on_poll()</code> reads the source and sends the
+   acquired message through a <code>target()</code>.</li>
+<li>Implement a process with a target for the destination operation. Keep source
+   and destination I/O out of its routing and transformation logic.</li>
+<li>Implement the operation so it performs only the destination effect. For
+   persistence, initialize or synchronize the schema through the operation
+   lifecycle and write the records received in the message.</li>
+<li>Register all three components and both edges in <code>settings.py</code>.</li>
+<li>Declare direct third-party dependencies, including <code>iris-persistence</code> when
+   the application imports it.</li>
+<li>Preserve the repository's working initialization, migration, production
+   startup, and container health lifecycle. Update paths and production names;
+   never replace setup with a keep-alive loop.</li>
+</ol>
+<h2 id="testing">Testing</h2>
+<p>Add focused tests for:</p>
+<ul>
+<li>source response parsing and service message construction;</li>
+<li>process validation, transformation, and routing;</li>
+<li>operation persistence behavior;</li>
+<li>graph nodes and <code>service -&gt; process -&gt; operation</code> edges.</li>
+</ul>
+<p>For a repository-owned disposable container, unit tests are not completion.
+Rebuild and start the environment, migrate and start the production, trigger or
+wait for the polling service through the runtime, trace the message flow, and
+query an actual destination record.</p>
+<p>Prefer repository scripts and these IoP CLI capabilities over raw ObjectScript:</p>
+<pre><code class="language-bash">iop --migrate settings.py --dry-run --strict-production-validation
+iop --migrate settings.py
+iop --start &lt;production-name&gt; --detach
+iop --status
+iop --log 50
+iop --queue
+</code></pre>
+<p>The <code>--detach</code> flag is required for automated validation because bare
+<code>iop --start</code> starts the production and streams logs. Always pass a count to
+<code>iop --log</code>; without one it follows logs until interrupted.</p>
+<p>Use an ObjectScript terminal only when the IoP public API does not expose the
+required observation, and state that reason in the verification report.</p>
+<h2 id="completion-evidence">Completion Evidence</h2>
+<ul>
+<li>Unit tests and strict migration validation pass.</li>
+<li>Container initialization completes without disabling existing setup steps.</li>
+<li>The intended production, not only the IRIS container, is running.</li>
+<li>Runtime evidence shows messages crossing both graph edges.</li>
+<li>The destination contains the expected record or external effect.</li>
+<li>Exact commands, results, skipped checks, and residual risks are reported.</li>
+</ul>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<ul>
+<li>Emitting an empty message from the service and fetching in the persistence
+  operation.</li>
+<li>Omitting the process without considering validation or transformation.</li>
+<li>Mocking both source and destination and calling that end-to-end validation.</li>
+<li>Checking container health without checking production status.</li>
+<li>Running bare <code>iop --start</code> or <code>iop --log</code> and blocking the validation agent.</li>
+<li>Removing initialization, migration, or startup commands to keep the container
+  alive.</li>
+<li>Using ObjectScript for status or logs when an <code>iop</code> command exists.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../hello-world-production/" class="btn btn-neutral float-left" title="Hello-world Production"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../add-business-operation/" class="btn btn-neutral float-right" title="Add a BusinessOperation">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../hello-world-production/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../add-business-operation/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
